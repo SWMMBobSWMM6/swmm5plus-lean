@@ -1,0 +1,20 @@
+ x = 0.5000  position = 26  reads entry 27
+   lookup =  0.50000
+ x = 0.9990  position = 50  reads entry 51
+   lookup =  0.99900
+ x = 1.0000  position = 51  reads entry 52
+At line 31 of file probe5.f90
+Fortran runtime error: Index '52' of dimension 2 of array 'table' above upper bound of 51
+
+Error termination. Backtrace:
+#0  0x7f2d1a223e59 in ???
+#1  0x7f2d1a224a71 in ???
+#2  0x7f2d1a225082 in ???
+#3  0x5557568792cf in ???
+#4  0x5557568796d7 in ???
+#5  0x7f2d19e2a1c9 in __libc_start_call_main
+	at ../sysdeps/nptl/libc_start_call_main.h:58
+#6  0x7f2d19e2a28a in __libc_start_main_impl
+	at ../csu/libc-start.c:360
+#7  0x5557568780f4 in ???
+#8  0xffffffffffffffff in ???

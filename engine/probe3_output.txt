@@ -1,0 +1,21 @@
+ --- 1. Weir crest, weir_elements.f90 356, called repeatedly with setting = 0.5 ---
+ call 1  Zcrest = 10.2500  EffectiveHeadDelta =  0.6500
+ call 2  Zcrest = 10.5000  EffectiveHeadDelta =  0.4000
+ call 3  Zcrest = 10.7500  EffectiveHeadDelta =  0.1500
+ call 4  Zcrest = 11.0000  EffectiveHeadDelta =  0.0000
+ call 5  Zcrest = 11.2500  EffectiveHeadDelta =  0.0000
+ call 6  Zcrest = 11.5000  EffectiveHeadDelta =  0.0000
+ EPA SWMM 5.2.4 (link.c 2255, local hcrest, every call):  10.5000
+ --- 2. Contracted transverse weir, finite-difference dQ/dH, delta = 0.01 m ---
+ head 1.00 m   Q =  1.47200   dQ/dH =  1.83998
+ head 3.00 m   Q =  3.82437   dQ/dH = -0.00798
+ head 4.00 m   Q =  2.94400   dQ/dH = -1.85036
+ head 4.90 m   Q =  0.39916   dQ/dH = -3.88153
+ --- 3. Side orifice across the crown, tailwater r = 0.9801 of the opening ---
+ Q just below crown =  0.80882   just above =  0.62485   change = -22.75 %   (units of Cd*A)
+ --- 4. Side-flow weir, flap gate branch drops the crest exponent ---
+ no flap gate Q =  0.77861   with flap gate (before head loss) Q =  0.98553   ratio = 1.266
+ --- 5. Junction drying fix, junction_lowlevel.f90 1885-1972 ---
+ Qproportion =  0.6667   outflow kept =  2.0000
+ junction volume at end =  -1.0000   (target 10*Vzero ~ 0)
+ Qnet returned = -4.0000   true net branch flow = -2.0000

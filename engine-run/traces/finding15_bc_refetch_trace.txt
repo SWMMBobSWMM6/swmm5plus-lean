@@ -1,0 +1,16 @@
+# Finding 15: flow BC re-fetch with an hourly DWF pattern (dwf_free.inp, settings.json sets BC.TimeSlotsStored = 4)
+## plain probe build
+F15 bc_fetch_flow refetch bc   1 new_inflow_time on entry  7.060802-313 last stored time  1.080000E+04
+ EXITING ON TIME STEP ERROR -- PROBABLY BLOWING UP DUE TO EXCESSIVE HEAD
+ timestep=                 26172
+ timeNow =    10800.460000004470       seconds
+ dt =    1.0000000000000000E-003 minDt =    1.0000000000000000E-003
+## build with boundary_conditions.f90 compiled -finit-real=snan
+F15 bc_fetch_flow refetch bc   1 new_inflow_time on entry           NaN last stored time  1.080000E+04
+## diagnostic prints (not kept in the probe build)
+DIAG refetched BC times (first 4):   10800.0    3600.0    7200.0   10800.0
+ DIAG smallestTimeInterval  -7200.0000002095476       at t   10800.460000004470     
+## with new_inflow_time = last stored time on re-fetch (fix test)
+F17 flow BC 1 at t =   41400.1 s, value  1.0374E-01
+F17 flow BC 1 at t =   42300.5 s, value  1.0437E-01
+ran all 12 hours (ends at the known HDF5 finalisation abort)

@@ -1,0 +1,5 @@
+name = "Swmm5Plus"
+defaultTargets = ["Swmm5Plus"]
+
+[[lean_lib]]
+name = "Swmm5Plus"

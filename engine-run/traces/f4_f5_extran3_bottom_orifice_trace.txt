@@ -1,0 +1,120 @@
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F5 drying JM   130 V0  1.1549E-04 Vdelta -4.9411E-04 Qout -6.0960E-04 dt  1.0000E+00 Qproportion  8.1055E-01 Qnet_returned -7.2509E-04 V0+Qnet*dt -6.0960E-04
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F5 drying JM   130 V0  4.9850E-12 Vdelta -4.1402E-04 Qout -1.6725E-03 dt  1.0000E+00 Qproportion  2.4754E-01 Qnet_returned -1.6725E-03 V0+Qnet*dt -1.6725E-03
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.2299E-04 Qout -2.8400E-03 dt  1.0000E+00 Qproportion  1.1373E-01 Qnet_returned -2.8400E-03 V0+Qnet*dt -2.8400E-03
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F5 drying JM   130 V0  4.9850E-12 Vdelta -2.4545E-04 Qout -4.0210E-03 dt  1.0000E+00 Qproportion  6.1042E-02 Qnet_returned -4.0210E-03 V0+Qnet*dt -4.0210E-03
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F5 drying JM   130 V0  4.9850E-12 Vdelta -1.5517E-04 Qout -5.1893E-03 dt  1.0000E+00 Qproportion  2.9902E-02 Qnet_returned -5.1893E-03 V0+Qnet*dt -5.1893E-03
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F5 drying JM   130 V0  4.9850E-12 Vdelta -4.2750E-05 Qout -6.3354E-03 dt  1.0000E+00 Qproportion  6.7478E-03 Qnet_returned -6.3354E-03 V0+Qnet*dt -6.3354E-03
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F5 drying JM   130 V0  4.9850E-12 Vdelta -4.9895E-02 Qout -5.8705E-02 dt  1.0000E+00 Qproportion  8.4993E-01 Qnet_returned -5.8705E-02 V0+Qnet*dt -5.8705E-02
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F5 drying JM   130 V0  4.9850E-12 Vdelta -2.0043E-02 Qout -5.9421E-02 dt  4.0000E-01 Qproportion  8.4327E-01 Qnet_returned -5.9421E-02 V0+Qnet*dt -2.3768E-02
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F5 drying JM   130 V0  4.9850E-12 Vdelta -2.0464E-02 Qout -6.0976E-02 dt  4.0000E-01 Qproportion  8.3901E-01 Qnet_returned -6.0976E-02 V0+Qnet*dt -2.4390E-02
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F4 bottom orifice elem   923 AoverL  4.685112-310 CriticalDepth  9.619192-310
+F5 drying JM   130 V0  4.9850E-12 Vdelta -2.0862E-02 Qout -6.2474E-02 dt  4.0000E-01 Qproportion  8.3481E-01 Qnet_returned -6.2474E-02 V0+Qnet*dt -2.4990E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -2.1279E-02 Qout -6.4022E-02 dt  4.0000E-01 Qproportion  8.3094E-01 Qnet_returned -6.4022E-02 V0+Qnet*dt -2.5609E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -2.1741E-02 Qout -6.5678E-02 dt  4.0000E-01 Qproportion  8.2754E-01 Qnet_returned -6.5678E-02 V0+Qnet*dt -2.6271E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -2.2255E-02 Qout -6.7468E-02 dt  4.0000E-01 Qproportion  8.2465E-01 Qnet_returned -6.7468E-02 V0+Qnet*dt -2.6987E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -2.2819E-02 Qout -6.9382E-02 dt  4.0000E-01 Qproportion  8.2224E-01 Qnet_returned -6.9382E-02 V0+Qnet*dt -2.7753E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -2.3420E-02 Qout -7.1388E-02 dt  4.0000E-01 Qproportion  8.2018E-01 Qnet_returned -7.1388E-02 V0+Qnet*dt -2.8555E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -2.4038E-02 Qout -7.3434E-02 dt  4.0000E-01 Qproportion  8.1834E-01 Qnet_returned -7.3434E-02 V0+Qnet*dt -2.9374E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -2.4651E-02 Qout -7.5471E-02 dt  4.0000E-01 Qproportion  8.1657E-01 Qnet_returned -7.5471E-02 V0+Qnet*dt -3.0188E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -2.5244E-02 Qout -7.7458E-02 dt  4.0000E-01 Qproportion  8.1477E-01 Qnet_returned -7.7458E-02 V0+Qnet*dt -3.0983E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -2.5807E-02 Qout -7.9368E-02 dt  4.0000E-01 Qproportion  8.1289E-01 Qnet_returned -7.9368E-02 V0+Qnet*dt -3.1747E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -2.6335E-02 Qout -8.1191E-02 dt  4.0000E-01 Qproportion  8.1089E-01 Qnet_returned -8.1191E-02 V0+Qnet*dt -3.2476E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -2.6829E-02 Qout -8.2930E-02 dt  4.0000E-01 Qproportion  8.0879E-01 Qnet_returned -8.2930E-02 V0+Qnet*dt -3.3172E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -2.7297E-02 Qout -8.4604E-02 dt  4.0000E-01 Qproportion  8.0662E-01 Qnet_returned -8.4604E-02 V0+Qnet*dt -3.3841E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -2.7746E-02 Qout -8.6230E-02 dt  4.0000E-01 Qproportion  8.0443E-01 Qnet_returned -8.6230E-02 V0+Qnet*dt -3.4492E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -2.8185E-02 Qout -8.7831E-02 dt  4.0000E-01 Qproportion  8.0226E-01 Qnet_returned -8.7831E-02 V0+Qnet*dt -3.5132E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -2.8620E-02 Qout -8.9422E-02 dt  4.0000E-01 Qproportion  8.0015E-01 Qnet_returned -8.9422E-02 V0+Qnet*dt -3.5769E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -2.9056E-02 Qout -9.1015E-02 dt  4.0000E-01 Qproportion  7.9812E-01 Qnet_returned -9.1015E-02 V0+Qnet*dt -3.6406E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -2.9494E-02 Qout -9.2614E-02 dt  4.0000E-01 Qproportion  7.9617E-01 Qnet_returned -9.2614E-02 V0+Qnet*dt -3.7046E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -2.9935E-02 Qout -9.4218E-02 dt  4.0000E-01 Qproportion  7.9429E-01 Qnet_returned -9.4218E-02 V0+Qnet*dt -3.7687E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.0375E-02 Qout -9.5822E-02 dt  4.0000E-01 Qproportion  7.9248E-01 Qnet_returned -9.5822E-02 V0+Qnet*dt -3.8329E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.0042E-02 Qout -9.7418E-02 dt  3.9000E-01 Qproportion  7.9072E-01 Qnet_returned -9.7418E-02 V0+Qnet*dt -3.7993E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.0483E-02 Qout -9.9039E-02 dt  3.9000E-01 Qproportion  7.8919E-01 Qnet_returned -9.9039E-02 V0+Qnet*dt -3.8625E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.0915E-02 Qout -1.0064E-01 dt  3.9000E-01 Qproportion  7.8766E-01 Qnet_returned -1.0064E-01 V0+Qnet*dt -3.9249E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.1337E-02 Qout -1.0221E-01 dt  3.9000E-01 Qproportion  7.8612E-01 Qnet_returned -1.0221E-01 V0+Qnet*dt -3.9862E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.1748E-02 Qout -1.0376E-01 dt  3.9000E-01 Qproportion  7.8458E-01 Qnet_returned -1.0376E-01 V0+Qnet*dt -4.0465E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.2150E-02 Qout -1.0528E-01 dt  3.9000E-01 Qproportion  7.8303E-01 Qnet_returned -1.0528E-01 V0+Qnet*dt -4.1058E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.2543E-02 Qout -1.0678E-01 dt  3.9000E-01 Qproportion  7.8148E-01 Qnet_returned -1.0678E-01 V0+Qnet*dt -4.1643E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.2929E-02 Qout -1.0826E-01 dt  3.9000E-01 Qproportion  7.7993E-01 Qnet_returned -1.0826E-01 V0+Qnet*dt -4.2220E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.3308E-02 Qout -1.0972E-01 dt  3.9000E-01 Qproportion  7.7839E-01 Qnet_returned -1.0972E-01 V0+Qnet*dt -4.2791E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.3682E-02 Qout -1.1117E-01 dt  3.9000E-01 Qproportion  7.7687E-01 Qnet_returned -1.1117E-01 V0+Qnet*dt -4.3356E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.4051E-02 Qout -1.1261E-01 dt  3.9000E-01 Qproportion  7.7535E-01 Qnet_returned -1.1261E-01 V0+Qnet*dt -4.3916E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.4414E-02 Qout -1.1403E-01 dt  3.9000E-01 Qproportion  7.7386E-01 Qnet_returned -1.1403E-01 V0+Qnet*dt -4.4471E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.4774E-02 Qout -1.1544E-01 dt  3.9000E-01 Qproportion  7.7237E-01 Qnet_returned -1.1544E-01 V0+Qnet*dt -4.5022E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.5129E-02 Qout -1.1684E-01 dt  3.9000E-01 Qproportion  7.7090E-01 Qnet_returned -1.1684E-01 V0+Qnet*dt -4.5569E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.5481E-02 Qout -1.1824E-01 dt  3.9000E-01 Qproportion  7.6945E-01 Qnet_returned -1.1824E-01 V0+Qnet*dt -4.6112E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.5829E-02 Qout -1.1962E-01 dt  3.9000E-01 Qproportion  7.6801E-01 Qnet_returned -1.1962E-01 V0+Qnet*dt -4.6651E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.6172E-02 Qout -1.2099E-01 dt  3.9000E-01 Qproportion  7.6658E-01 Qnet_returned -1.2099E-01 V0+Qnet*dt -4.7186E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.6511E-02 Qout -1.2235E-01 dt  3.9000E-01 Qproportion  7.6517E-01 Qnet_returned -1.2235E-01 V0+Qnet*dt -4.7717E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.6846E-02 Qout -1.2370E-01 dt  3.9000E-01 Qproportion  7.6376E-01 Qnet_returned -1.2370E-01 V0+Qnet*dt -4.8243E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.7176E-02 Qout -1.2504E-01 dt  3.9000E-01 Qproportion  7.6236E-01 Qnet_returned -1.2504E-01 V0+Qnet*dt -4.8765E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.7502E-02 Qout -1.2636E-01 dt  3.9000E-01 Qproportion  7.6097E-01 Qnet_returned -1.2636E-01 V0+Qnet*dt -4.9282E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.7823E-02 Qout -1.2768E-01 dt  3.9000E-01 Qproportion  7.5959E-01 Qnet_returned -1.2768E-01 V0+Qnet*dt -4.9794E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.8139E-02 Qout -1.2898E-01 dt  3.9000E-01 Qproportion  7.5821E-01 Qnet_returned -1.2898E-01 V0+Qnet*dt -5.0302E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.8451E-02 Qout -1.3027E-01 dt  3.9000E-01 Qproportion  7.5684E-01 Qnet_returned -1.3027E-01 V0+Qnet*dt -5.0805E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.8759E-02 Qout -1.3155E-01 dt  3.9000E-01 Qproportion  7.5547E-01 Qnet_returned -1.3155E-01 V0+Qnet*dt -5.1305E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.9063E-02 Qout -1.3282E-01 dt  3.9000E-01 Qproportion  7.5411E-01 Qnet_returned -1.3282E-01 V0+Qnet*dt -5.1800E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.9362E-02 Qout -1.3408E-01 dt  3.9000E-01 Qproportion  7.5276E-01 Qnet_returned -1.3408E-01 V0+Qnet*dt -5.2291E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.8641E-02 Qout -1.3533E-01 dt  3.8000E-01 Qproportion  7.5142E-01 Qnet_returned -1.3533E-01 V0+Qnet*dt -5.1424E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.7917E-02 Qout -1.3660E-01 dt  3.7000E-01 Qproportion  7.5023E-01 Qnet_returned -1.3660E-01 V0+Qnet*dt -5.0541E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.8224E-02 Qout -1.3789E-01 dt  3.7000E-01 Qproportion  7.4919E-01 Qnet_returned -1.3789E-01 V0+Qnet*dt -5.1020E-02
+F5 drying JM   130 V0  4.9850E-12 Vdelta -3.8526E-02 Qout -1.3917E-01 dt  3.7000E-01 Qproportion  7.4816E-01 Qnet_returned -1.3917E-01 V0+Qnet*dt -5.1495E-02

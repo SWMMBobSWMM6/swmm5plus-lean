@@ -1,0 +1,13 @@
+# FILLED_CIRCULAR top width, sediment 0.8 m in a 1.0 m pipe, with only the perimeter fix applied so the model can start
+F14 filled_circular elem     1 depth  9.9000E-05 sediment  8.0000E-01 diameter  1.0000E+00 BreadthMax  8.0000E-01 topwidth_code  6.3987E-01 topwidth_circle  7.9985E-01
+F14 filled_circular elem     1 depth  1.2581E-03 sediment  8.0000E-01 diameter  1.0000E+00 BreadthMax  8.0000E-01 topwidth_code  6.3841E-01 topwidth_circle  7.9811E-01
+F14 filled_circular elem     1 depth  2.4968E-03 sediment  8.0000E-01 diameter  1.0000E+00 BreadthMax  8.0000E-01 topwidth_code  6.3684E-01 topwidth_circle  7.9623E-01
+F14 filled_circular elem     1 depth  3.2642E-03 sediment  8.0000E-01 diameter  1.0000E+00 BreadthMax  8.0000E-01 topwidth_code  6.3587E-01 topwidth_circle  7.9506E-01
+F14 filled_circular elem     1 depth  4.9354E-03 sediment  8.0000E-01 diameter  1.0000E+00 BreadthMax  8.0000E-01 topwidth_code  6.3376E-01 topwidth_circle  7.9250E-01
+F14 filled_circular elem     1 depth  7.1119E-03 sediment  8.0000E-01 diameter  1.0000E+00 BreadthMax  8.0000E-01 topwidth_code  6.3101E-01 topwidth_circle  7.8913E-01
+F14 filled_circular elem     1 depth  9.9875E-03 sediment  8.0000E-01 diameter  1.0000E+00 BreadthMax  8.0000E-01 topwidth_code  6.2738E-01 topwidth_circle  7.8462E-01
+F14 filled_circular elem     1 depth  1.3544E-02 sediment  8.0000E-01 diameter  1.0000E+00 BreadthMax  8.0000E-01 topwidth_code  6.2288E-01 topwidth_circle  7.7895E-01
+F14 filled_circular elem     1 depth  1.7638E-02 sediment  8.0000E-01 diameter  1.0000E+00 BreadthMax  8.0000E-01 topwidth_code  6.1771E-01 topwidth_circle  7.7228E-01
+F14 filled_circular elem     1 depth  2.3505E-02 sediment  8.0000E-01 diameter  1.0000E+00 BreadthMax  8.0000E-01 topwidth_code  6.0979E-01 topwidth_circle  7.6248E-01
+F14 filled_circular elem     1 depth  3.0685E-02 sediment  8.0000E-01 diameter  1.0000E+00 BreadthMax  8.0000E-01 topwidth_code  5.9968E-01 topwidth_circle  7.5006E-01
+F14 filled_circular elem     1 depth  4.0165E-02 sediment  8.0000E-01 diameter  1.0000E+00 BreadthMax  8.0000E-01 topwidth_code  5.8630E-01 topwidth_circle  7.3291E-01

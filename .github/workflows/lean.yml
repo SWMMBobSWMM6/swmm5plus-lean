@@ -1,0 +1,12 @@
+name: Lean proofs
+on:
+  push:
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: Print axioms of every theorem
+        run: lake env lean check_axioms.lean | tee axioms.txt && ! grep -q sorryAx axioms.txt

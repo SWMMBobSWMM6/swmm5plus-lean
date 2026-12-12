@@ -1,0 +1,14 @@
+# Finding 19: DWF hourly pattern. dwf_pattern.inp has it as the first pattern; dwf_pattern_second.inp puts a DAILY pattern of 1s before it
+## dwf_pattern
+ ***** unexpected else in interface_get_BC_resolutionat 3987044
+F17 flow BC 1 at t =       0.0 s, value  9.9994E-02
+F17 flow BC 1 at t =     900.1 s, value  9.9994E-02
+F17 flow BC 1 at t =    1800.1 s, value  9.9994E-02
+F17 flow BC 1 at t =    2701.0 s, value  9.9994E-02
+F17 flow BC 1 at t =    3600.3 s, value  9.9994E-02
+## dwf_pattern_second
+F17 flow BC 1 at t =       0.0 s, value  7.4997E-02
+F17 flow BC 1 at t =     900.0 s, value  7.5622E-02
+F17 flow BC 1 at t =    1800.0 s, value  7.6247E-02
+F17 flow BC 1 at t =    2700.5 s, value  7.6872E-02
+F17 flow BC 1 at t =    3600.6 s, value  7.7497E-02

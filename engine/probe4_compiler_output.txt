@@ -1,0 +1,10 @@
+probe4_aoverl.f90:11:67:
+
+   11 |     CriticalDepth = DischargeCoeff / SharpCrestedWeirCoeff * AoverL
+      |                                                                   ^
+Warning: 'aoverl' is used uninitialized [-Wuninitialized]
+probe4_aoverl.f90:10:33:
+
+   10 |     real(8)             :: AoverL
+      |                                 ^
+note: 'aoverl' was declared here

@@ -1,0 +1,5 @@
+{
+    "JSON_FoundFileYN" : true,
+    "JSON_CheckAllInputYN" : false,
+    "BC" : { "TimeSlotsStored" : 4 }
+}

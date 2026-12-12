@@ -1,0 +1,154 @@
+ calling init_preliminaries
+************************************************************************
+** setting%json file not specified (-s [filepathname] on command line **
+** Running SWMM5+ with default settings and data from *.inp file only **
+************************************************************************
+
+ o  Retrieving project data  
+ *********************************************************************
+ *                            SWMM5+                                 *
+ *                   gamma 0.2 unreleased                            *
+ *  A public-domain, finite-volume hydraulics engine for EPA SWMM.   *
+ *                        developed by NCIMM                         *
+ *                                                                   *
+ * NCIMM is the National Center for Infrastructure Modeling and      *
+ * Management funded under US EPA Cooperative Agreement 83595001     *
+ * awarded to the University of Texas at Austin, 2017-23.            *
+ * PI: Prof. Ben R. Hodges                                           *
+ *                                                                   *
+ * Code authors:                                                     *
+ *    2016-2023 Dr. Ben R. Hodges                                    *
+ *    2019-2023 Sazzad Sharior                                       *
+ *    2019-2023 Eric Jenkins                                         *
+ *    2022-2023 Cesar E. Davila Hernandez                            *
+ *    2021-2023 Abdulmuttalib Lokhandwala                            *
+ *    2021-2023 Christopher Brashear                                 *
+ *    2016-2022 Dr. Edward Tiernan                                   *
+ *    2019-2022 Gerardo Riano-Briceno                                *
+ *    2020-2022 Dr. Cheng-Wei (Justin) Yu                            *
+ *    2018-2020 Dr. Ehsan Madadi-Kandjani                            *
+ *********************************************************************
+
+Simulation starts with     1 processors
+  
+Using the following files and folders:
+  SWMM Input file   : /home/claude/s5prun/f10/weir_half_open.inp
+  SWMM Report file  : /home/claude/s5prun/f10/weir_half_open_output/default_20261210_1803/default.rpt
+  SWMM Output file  : /home/claude/s5prun/f10/weir_half_open_output/default_20261210_1803/default.out
+  Output folder     : /home/claude/s5prun/f10/weir_half_open_output
+  Settings file     : 
+  Library folder    : /home/claude/s5prun/f10/build
+  Project folder    : /home/claude/s5prun/f10
+  
+ NOTE: the setting%Discretization%MinLinkLength defined by defaults
+ in settings.f90 or in *.json file is    10.000000000000000      ,
+ which is smaller than the minimum link length required based on
+ the implied minimum link of (NominalElemLength)(MinElementPerLink).
+ The larger implied minimum of    30.000000000000000     
+ is used for discretization.
+  
+ 
+NOTE: The following from the SWMM *.inp file values or code defaults  
+are ignored or alterned in SWMM5+.
+    MINIMUM_STEP--input value is ignored in SWMM5+.
+    NORMAL_FLOW_LIMITED--input value is ignored in SWMM5+.
+    MIN_SLOPE--input value is ignored in SWMM5+.
+    MAX_TRIALS--input value is ignored in SWMM5+.
+    HEAD_TOL--input value is ignored in SWMM5+.
+    SURCHARGE_METHOD--input value ignored. SWMM5+ uses Preissmann slot.
+    [DIVIDER]--in SWMM input file are converted to junctions for dynamic wave.
+ begin init SWMM input data
+ begin initialize globals
+ begin SWMM5 curve processing
+ ...No curves found
+ begin SWMM5 profile processing
+ ... no profiles found
+ begin initializing culverts
+ begin initializing link inflow volumefraction
+ begin link-node partitioning
+ ... Using one processor, bypassing partitioning
+ begin FV network
+ begin network define
+ begin init linkarray broadcast
+ begin init boundary ghost
+ begin initializing time
+ begin initializing simulation controls
+ ... setting%Simulation%useHydrology requested, but no subcatchments found.
+ ... skipping hydrology in this simulation.
+ calling util_crash_initialize
+ begin airtrapping
+ begin initializing output report
+ ... using report start time and time interval from SWMM input file (*.inp)
+ begin init IC_toplevel
+ begin IC_node_geometry
+ begin IC_from_linkdata
+ begin IC_equivalent_orifices
+ begin IC_JM_from_nodedata
+ begin IC_JB_from_nodedata
+ begin IC_identify_diagnostic_adjacent_faces
+ begin IC_identify_diagnostic_adjacent_elements
+ begin IC_diagnostic_JB_bounded
+ begin IC_identify_CC_adjacent_faces
+ begin IC_identify_CC_adjacent_nonCC_elements
+ begin IC_identify_face_adjacent_element_types
+ begin IC_identify_face_adjacent_to_JB
+ begin IC_face_Z
+ begin IC_elem_transect...
+ begin IC_junction_plan_area...
+ begin IC_depth_volume_consistency...
+ begin IC_error_check
+ begin init_set_zero_lateral_inflow
+ begin IC_solver_select 
+ begin pack_mask arrays_all
+ begin IC_Zerovalues_nondepth
+ begin adjust small/zero depth 2
+ begin IC bottom slope
+ begin IC_set_SmallVolumes
+ begin IC_slot
+        
+ CONFIGURATION WARNING
+ setting%Solver%PreissmannSlot%TargetCelerity is too low
+ increasing the Target Preissmann Celerity from   15.00 to   84.57 m/s 
+
+ begin IC_derived_data
+ begin init_reference_head
+ begin init_subtract_reference_head
+ begin IC_bc
+ begin IC_uniformtable_array
+ begin bc_update
+ begin IC_diagnostic...
+ begin update_aux_variables CC
+ begin IC_junctions...
+ begin face_interpolation 
+ begin controls init monitoring and action from EPSWMM
+  
+ in control_init_action_points
+ npoint           1
+ kIdx            1
+           1 8040
+           2 8060
+           3 8100
+           4 8130
+           5 1030
+           6 1570
+           7 1600
+           8 1630
+           9 1602
+          10 90010
+ location etc at AAA
+          10           6           1
+           0           1           1
+  
+ location etc at AAA
+          11           6           1
+           0           0           1
+  
+ in control_init_action_points
+ linkd idx 
+           1           2           3           4           5           6           7           8           9          10
+ ii, ai_link_idx            1           4
+ action point           11
+ CODE ERROR action point does not match link indexes
+ crash point on image            1  at indexnumber...
+      398743
+EXIT 0

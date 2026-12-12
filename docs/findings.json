@@ -1,0 +1,363 @@
+{
+ "title": "SWMM5+ in Lean 4: Running Findings",
+ "subtitle": "CIMM-ORG/SWMM5plus-1, commit afd44de (2024-11-25). Lean 4.24.0, core library only.",
+ "updated": "2026-12-11",
+ "stages": [
+  {
+   "n": 1,
+   "date": "2026-12-09",
+   "theorems": 61,
+   "scope": "Face interpolation and its weight limiter, RK2 continuity, the semi-implicit friction solve, the Preissmann slot.",
+   "found": "Findings 1 and 2."
+  },
+  {
+   "n": 2,
+   "date": "2026-12-09",
+   "theorems": 85,
+   "scope": "Face flowrate limiter (no negative volume), junction head step and conservation fix, zero-volume clamp, whole-step budget (globalDiff = 0).",
+   "found": "Observation O1."
+  },
+  {
+   "n": 3,
+   "date": "2026-12-09",
+   "theorems": 118,
+   "scope": "Weir and orifice dQ/dH signs (discharging the junction head-step assumption for monotone laws), junction drying fix, V-shape filters.",
+   "found": "Findings 3 to 7."
+  },
+  {
+   "n": 4,
+   "date": "2026-12-09",
+   "theorems": 128,
+   "scope": "Pumps and outlets (closing the junction-sign question), hydraulic jumps, small/zero-depth face routines, cross-section table lookup.",
+   "found": "Findings 8 and 9; observations O3 and O4."
+  },
+  {
+   "n": 5,
+   "date": "2026-12-10",
+   "theorems": 136,
+   "scope": "SWMM5+ built with gfortran (single-image coarrays) and run on its own test models with a probe build that logs the quantities each finding concerns; culverts, roadway weirs, control-rule set-up.",
+   "found": "Findings 3, 4 and 5 confirmed in full runs. New findings 10 and 11."
+  },
+  {
+   "n": 6,
+   "date": "2026-12-11",
+   "theorems": 162,
+   "scope": "Cross-section geometry: geometry_lowlevel.f90 and the shape files. Open channels (rectangular, trapezoidal, triangular, parabolic, above-full extension) and the composite closed shapes (rectangular-triangular, modified basket, rectangular-round, filled circular). Table-based shapes reuse the stage 4 lookup results.",
+   "found": "Open-channel formulas and the rectangular-triangular and modified-basket joins are consistent. New findings 12 (rect-round top width), 13 (filled-circular sediment perimeter, start-up crash above the midpoint) and 14 (filled-circular top width). All three seen in gfortran runs."
+  },
+  {
+   "n": 7,
+   "date": "2026-12-11",
+   "theorems": 184,
+   "scope": "Boundary conditions (boundary_conditions.f90 and the api.c flow-BC routine) and the time-step control in timeloop.f90 (tl_DT_standard, the dt limiters, tl_roundoff_DT). Runs: two stage-series outfalls with backflow, an hourly dry-weather pattern, a re-fetched inflow table, and builds with -fcheck=bounds and -finit-real=snan.",
+   "found": "The CFL controller never sets a step whose CFL (at fixed velocities) exceeds CFL_hi, and rounding only shortens the step. New findings 15 to 20, all but 20 seen in gfortran runs: a re-fetched inflow table with a pattern crashes the run (15), head BCs read the flow table (16), the BC-inflow dt limiter mixes array shapes (17), the head-inflow limiter exits early (18), dry-weather patterns (19), and settings keys (20)."
+  }
+ ],
+ "proven": [
+  "A face value always lies between its two element values. The weight limiter keeps every face denominator at least 2 x Minimum, for any element state.",
+  "Subcritical weights are the characteristic crossing times (L/2)/(c-v) and (L/2)/(c+v). Supercritical flow is upwinded.",
+  "Interior faces cancel for any network, junctions included. A closed network has zero net flow. crk2 = [0.5, 1.0] is the second-order midpoint rule.",
+  "Every friction coefficient is >= 0, so implicit friction never reverses flow, at any time step. The explicit form reverses once crk*dt*gamma > 1.",
+  "A minor loss K split as K/N per element gives exactly K v|v|/(2g) over the link.",
+  "A static slot width g*Afull/c^2 carries waves at exactly c, and the slot volume round-trips.",
+  "LocalVolumeFactor <= 1/2 guarantees no negative volume when both faces are limited, and any value above 1/2 can fail. The default 0.49 passes.",
+  "The junction head step solves its linear balance exactly. With damping derivatives it moves the way Qnet says, by at most Qnet*dt/A.",
+  "The junction conservation fix makes the residual exactly zero.",
+  "The whole-step budget closes exactly: SWMM5+'s own globalDiff = 0. crk(2) = 1 is what lets conduit and junction elements share a face flux.",
+  "Weir flow is monotone in both heads for any monotone crest law and any Villemonte-type factor, so the weir branch derivatives have the damping sign.",
+  "The flowrate V-filter multiplies the spike by (1 - Coef), so the default Coef = 1 removes it.",
+  "Outlets give the junction dQ/dH = 0. So conduits, overflow, monotone weirs and outlets all satisfy the head-step sign condition. Pumps cannot run in this commit (finding 9).",
+  "The hydraulic-jump tests are exact mirrors of each other, no face is marked both ways, and jump_enforce never touches the face flowrate.",
+  "The small/zero-depth face flux routines run only at initialisation, never in the time loop. Their zero-depth clamp gives a dry element no outflow.",
+  "Table lookup is monotone within a cell wherever the table is non-decreasing (linear part).",
+  "Junction derivative signs (stage 5): culverts never reach the junction solver (they stop the run). The roadway weir's coded law has increasing coefficient tables, so it rises with upstream head when wet. At the dry/wet switch, though, the stale flow of finding 11 makes its finite difference meaningless. That check is by reading the tables, not proved in Lean.",
+  "Geometry (stage 6): for the rectangular, trapezoidal, triangular and parabolic channels, depth-from-volume undoes area-from-depth for every depth >= 0 (trapezoid and parabola through their square and 2/3-power roots), and the top width is the rate at which area grows: exactly for the straight-sided shapes, A(y2) - A(y1) = 1/2(T1 + T2)(y2 - y1), and between T(y1) and T(y2) for the parabola. Side lengths are y*sqrt(1+s^2). Above full the channel continues as vertical walls of width Bmax, with matching volume and perimeter. The rectangular-triangular shape's area and top width meet at the join, and the modified basket's arch chord equals its width at the join.",
+  "Time step (stage 7): with CFL proportional to dt, tl_DT_standard never returns a step whose CFL exceeds CFL_hi, in any branch. With the default settings the decrease factor never binds (the step goes straight to the target CFL) and every increase is exactly x1.2. tl_roundoff_DT only rounds down and keeps more than 4/5 of any step above 0.1 s. Visiting every head BC in the head-inflow limiter can only shorten the step compared with the early exit."
+ ],
+ "findings": [
+  {
+   "id": "1",
+   "stage": 1,
+   "severity": "Low",
+   "title": "Default dynamic slot computes its width as 0/0 = NaN when the slot volume does not change",
+   "where": "preissmann_slot.f90 605-607",
+   "code": "dSlotDepth(thisP) = (dSlotArea(thisP)  * (PCelerity(thisP) ** twoI)) / (grav * (fullArea(thisP)))\nSlotWidth(thisP) =  dSlotArea(thisP) / dSlotDepth(thisP)",
+   "lean": "dynamic_width_eq_static: whenever dSlotArea is nonzero this equals g*Afull/c^2. dynamic_width_zero_denominator: the denominator is zero exactly when dSlotArea = 0.",
+   "engine": "gfortran on the copied lines: dSlotArea = 1e-6 gives 0.03424 (= g*Af/c^2); dSlotArea = 0 gives NaN.",
+   "impact": "In this commit only the output writer reads this width, so a SlotWidth output column shows NaN for steadily surcharged pipes. The V-shaped head routine that reuses the quotient is off by default.",
+   "fix": "SlotWidth = (grav * fullArea) / (PCelerity ** twoI)."
+  },
+  {
+   "id": "2",
+   "stage": 1,
+   "severity": "Low",
+   "title": "Dry-element weight block writes w_dQ twice, never w_dH; its geometry and head lines are dead",
+   "where": "update.f90 607-626",
+   "code": "w_uH(thisP) = setting%Limiter%InterpWeight%Maximum\nw_dQ(thisP) = setting%Limiter%InterpWeight%Maximum\n...\nw_uH(thisP) = onehalfR * length(thisP)\nw_dH(thisP) = onehalfR * length(thisP)",
+   "lean": "dry_block_only_Q_matters, dry_block_skips_dH, dry_head_weights: a dry conduit element always ends with head weights L/2.",
+   "engine": "Probe: after the block w_uH, w_dH = 1e8, -1 (untouched sentinel); at the end 5, 5.",
+   "impact": "Dry junction branches keep head weight Maximum (update.f90 303-311); dry conduit elements do not. The intent cannot be read from the code: a question for the authors.",
+   "fix": "Decide the intent; at minimum change the second w_dQ to w_dH or delete the dead lines."
+  },
+  {
+   "id": "3",
+   "stage": 3,
+   "severity": "High",
+   "title": "A partly open weir's crest climbs on every call until the weir shuts  [confirmed in a full run]",
+   "where": "weir_elements.f90 345, 356",
+   "code": "Zcrest                => elemSR(eIdx,esr_Weir_Zcrest)\n...\nZcrest = Zcrest + (oneR - CurrentSetting) * EffectiveFullDepth",
+   "lean": "crestAfter_closed: after n calls the crest is zc0 + n(1-s)sD. crest_reaches_crown: it passes the crown once n*s*(1-s) >= 1, i.e. two time steps at s = 0.5. crest_first_call_differs: even one call is wrong versus EPA SWMM's (1-s)D.",
+   "engine": "Probe, crest 10.0 m, depth 1 m, setting 0.5, head 10.9 m: the crest goes 10.25, 10.50, 10.75, 11.00 and the effective head goes 0.65, 0.40, 0.15, 0. EPA SWMM 5.2.4 (link.c 2255, local hcrest): 10.50 every call. FULL RUN (stage 5): extran4 test model with one control rule, THEN WEIR 90010 SETTING = 0.5, probe build. The stored crest goes 114.90 m (setting 1) then 115.65, 116.40, 117.15, 117.90, 118.65 ... m, rising 0.75 m (= (1-0.5) x 1.5 m) on every call. It passes the 117.90 m crown on the fourth call and is near 156 m by the 60th. Trace: engine-run/traces/f3_weir_half_open_trace.txt.",
+   "impact": "Any model with control rules that set a weir below 1. The weir closes itself within a few steps.",
+   "fix": "Use a local effective crest: Zcrest + (1 - s)*FullDepth."
+  },
+  {
+   "id": "4",
+   "stage": 3,
+   "severity": "High",
+   "title": "Bottom orifices read an uninitialised variable for their critical depth  [confirmed in a full run]",
+   "where": "orifice_elements.f90 643, 668",
+   "code": "real(8)             :: AoverL\n...\nCriticalDepth = DischargeCoeff / SharpCrestedWeirCoeff * AoverL",
+   "lean": "None: a fact about the code, not the numbers.",
+   "engine": "gfortran -Wall -O2: 'aoverl' is used uninitialized. AoverL is only assigned in a different subroutine (orifice_effective_full_area, 591-616), as a local there. FULL RUN (stage 5): extran3_bottom_orifice.inp from the SWMM5+ test set, probe build. Every call reports AoverL = 4.685e-310 (a leftover subnormal from the stack), so CriticalDepth = 9.6e-310 m and the orifice never enters its weir regime. A plain build of the same source ran the same model with a 0.86 s step against the probe build's 0.065 s in the first minutes, consistent with the result depending on what happens to be in that stack slot. Trace: engine-run/traces/f4_f5_extran3_bottom_orifice_trace.txt.",
+   "impact": "Every bottom orifice takes its weir-to-orifice switch point from an undefined value. If it happens to be 0 the weir regime never occurs. The result depends on compiler and optimisation.",
+   "fix": "Store AoverL (or the critical height, as EPA SWMM stores hCrit) when the geometry is set, and read it here."
+  },
+  {
+   "id": "5",
+   "stage": 3,
+   "severity": "High",
+   "title": "Junction drying fix: wrong scaling fraction, wrong-sign Qnet bookkeeping, stale SAVEd flag  [confirmed in a full run]",
+   "where": "junction_lowlevel.f90 1897, 1910, 1924-1941, 1949-1953",
+   "code": "logical          :: isLateraOutflow = .false.\nVdelta = elemR(JMidx,er_Volume_N0) + Qnet*dt - tenR*Vzero\nQproportion = Vdelta / (Qout * dt)\nQnet = Qnet - elemR(JMidx+kk,er_Flowrate)\nelemR(JMidx+kk,er_Flowrate) =  elemR(JMidx+kk,er_Flowrate) * Qproportion\nQnet = Qnet + elemR(JMidx+kk,er_Flowrate)",
+   "lean": "drying_code_result: the coded fraction leaves A - 2B, where A is the outflow volume and B the shortfall. drying_correct_fraction: 1 - Vdelta/(Qout*dt) hits the target exactly. drying_negative_example: the junction ends at -1 m3. drying_qnet_bookkeeping: Qnet is low by 2(1-p)Q per downstream branch. drying_flag_sticks: once set, the flag stays set.",
+   "engine": "Probe, 1 m3 stored, 3 m3/s out: Qproportion 0.667, junction ends at -1.0 m3, Qnet returned -4 against a true -2. FULL RUN (stage 5): the same extran3 bottom-orifice model triggers the drying fix at junction 130, 60+ times. First call: V0 = 1.155e-4 m3, Vdelta = -4.941e-4, Qout = -6.096e-4 m3/s, coded Qproportion = 0.811 (correct value 0.189). The returned Qnet (-7.25e-4) is lower than the true net flow, and every logged call projects a negative volume (-6.1e-4 to -5.9e-2 m3).",
+   "impact": "Negative junction volumes, later booked as artificial inflow (water invented). The head step gets a wrong Qnet. After the first lateral outflow anywhere, later drying fixes also scale lateral inflows.",
+   "fix": "Qproportion = 1 - Vdelta/(Qout*dt). Update Qnet with branchsign*Q. Reset isLateraOutflow at entry (or drop the initialiser)."
+  },
+  {
+   "id": "6",
+   "stage": 3,
+   "severity": "Medium",
+   "title": "Side-flow weir with a flap gate drops the crest-length exponent",
+   "where": "weir_elements.f90 608-615",
+   "code": "Flowrate = real(FlowDirection,8) * (CrestLength ** &\n    WeirCrestExponent) * CoeffRectangular * (EffectiveHeadDelta ** WeirExponent)\n...\nFlowrate = real(FlowDirection,8) * CrestLength * CoeffRectangular  * (EffectiveHeadDelta ** WeirExponent)",
+   "lean": "None needed: a single-line transcription difference.",
+   "engine": "Probe, 4 m crest: the flap-gate branch gives 1.266 times the no-gate flow (= 4^0.17) before the head loss is applied.",
+   "impact": "Every side-flow weir with a flap gate, forward flow.",
+   "fix": "Keep CrestLength ** WeirCrestExponent in the flap-gate recompute."
+  },
+  {
+   "id": "7",
+   "stage": 3,
+   "severity": "Low to Medium",
+   "title": "Two flow laws are not monotone, so finite-difference dQ/dH can have the wrong sign",
+   "where": "weir_elements.f90 (contracted crest length); orifice_elements.f90 orifice_flow / orifice_submergence_correction",
+   "code": "CrestLength = max(zeroR, RectangularBreadth - WeirContractionFactor * real(EndContractions,8) * EffectiveHeadDelta)\n...\nFlowrate = Flowrate * ((oneR - (ratio ** WeirExponent)) ** VillemonteExponent)",
+   "lean": "contracted_weir_not_monotone: L = 1 m, two contractions, 4 m head, kernel-checked. side_orifice_jump_down: with tailwater at 98% of the opening the flow drops crossing the crown, kernel-checked as an exact rational inequality.",
+   "engine": "Probe: contracted weir dQ/dH is +1.84 at 1 m and -1.85 at 4 m. Side orifice: 0.809 just below the crown, 0.625 just above (-23%). Side orifice threshold (probe6): the flow drops across the crown once tailwater is above about 84% of the opening (-2% at 0.86, -14% at 0.95, -23% at 0.98).",
+   "impact": "Both formulas are inherited from EPA SWMM. SWMM5 uses an analytic derivative per piece; SWMM5+'s 0.01 m finite difference crosses the defect and hands the junction solver a wrong-signed derivative. The contracted case needs a weir opening taller than about 3x its crest. The orifice case is plausible in surcharged systems.",
+   "fix": "Clamp the finite-difference branch derivatives to the damping sign. Longer term, make the orifice transition continuous."
+  },
+  {
+   "id": "8",
+   "stage": 4,
+   "severity": "Medium",
+   "title": "Irregular-transect lookup reads one entry past the table when the section is full",
+   "where": "xsect_tables.f90 252-332 (xsect_table_lookup_array)",
+   "code": "position(thisP) = int(normalizedInput(thisP) / delta) +oneI\nwhere (position(thisP) .LT. oneI)\n    position(thisP) = oneI\n    normalizedInput(thisP) = zeroR\nelsewhere (position(thisP) .GT. nItems)\n    position(thisP) = nItems-1\n    normalizedInput(thisP) = oneR\nendwhere\n...table(tidx(kk),position(kk) + oneI)...",
+   "lean": "position_at_full and position_window: for every normalised input from exactly 1 up to 1 + delta, the position is nItems. That passes the .GT. clamp, so the interpolation indexes nItems + 1. ge_clamp_safe: the .GE. clamp used by the other two lookup versions keeps every index in range.",
+   "engine": "Probe5 with gfortran -fcheck=bounds: x = 0.999 reads entry 51; x = 1.0 stops with 'Index 52 of dimension 2 of array table above upper bound of 51'. Without bounds checking it silently reads neighbouring memory.",
+   "impact": "Irregular (transect) channels at or slightly above full: volume = full volume for the depth lookup, or depth = full depth for the width and hydraulic-radius lookups. At exactly full the stray value is multiplied by about zero; inside the window it is not.",
+   "fix": "Use elsewhere (position(thisP) .GE. nItems), as xsect_table_lookup and xsect_table_lookup_singular do."
+  },
+  {
+   "id": "9",
+   "stage": 4,
+   "severity": "Low (behind the authors' stop)",
+   "title": "Pumps and culverts stop the run; the type 3 pump derivative mixes depth and lift",
+   "where": "pump_elements.f90 264, 392, 486, 538; 438-475",
+   "code": "Head = max((dnHead - upHead), zeroR)\n...\ncall util_curve_lookup_singular( &\n    CurveID, er_Head, er_Flowrate, curve_pump_Xvar, curve_pump_flowrate,1)\n...\ntempDepth = Depth + dH\ncall util_curve_lookup_singular( &\n    CurveID, er_Temp02, er_Temp01, curve_pump_Xvar, curve_pump_flowrate,1)\ndQdH_upstream = (tempFlowrate - Flowrate) / dH\n...\nstop 9873444",
+   "lean": "None: a reading of the code.",
+   "engine": "Not run. Every pump type ends in an uncommented stop after a message such as 'NEED DqDh downstream' or 'DQDH appears wrong here'. The authors know pumps are unfinished.",
+   "impact": "Any model with a pump that switches on halts. When the stops are removed, the type 3 derivative compares the curve at lift (er_Head) with the curve at upstream depth + 0.001 (er_Temp02 = tempDepth), which are different variables. It is also the wrong sign convention: more upstream head means less lift. Culverts are in the same state: culvert_toplevel ends every inlet with print 'Need computation of downstream energy head out of culvert' and util_crashpoint(2209873).",
+   "fix": "Before removing the stops: perturb the lift, Head - dH, and look up the same column."
+  },
+  {
+   "id": "10",
+   "stage": 5,
+   "severity": "High",
+   "title": "The last control rule's action is stored one link too far  [confirmed in a full run]",
+   "where": "special_elements/control_hydraulics.f90 699-715; interface/interface.f90 789-793",
+   "code": "do while (success == 1)\n    isThen = 1\n    call interface_controls_get_action_data (location (kIdx), attribute(kIdx), &\n        thisActionLevel, rr, success,isThen)\n    if ((success) .and. (rr < nRules-1)) kIdx = kIdx +1\nend do\n...\n! interface.f90\nif (location .ne. nullvalueI) location = location + 1",
+   "lean": "ControlRules.lean models the loop. last_rule_off_by_one: one rule acting on EPA link a is stored as a + 2. weir_case: the 10-link engine-check model stores 11. two_rules: only the last rule is off. last_rule_two_actions: the last rule's first action is lost and its second is off by one. fixed_interface: shifting only on success stores a + 1.",
+   "engine": "FULL RUN: one rule on the weir (EPA link 9, SWMM5+ link 10) stops at start-up with 'action point 11' and 'CODE ERROR action point does not match link indexes' (engine-run/traces/f10_controls_startup_unfixed.log). With the shift applied only on success, the same model reports 'action point 10' and runs.",
+   "impact": "Any model with [CONTROLS]. If the shifted index is past the last link, start-up crashes. If it is a real link, the setting goes to the wrong link with no error. Several actions in the last rule overwrite each other.",
+   "fix": "In interface_controls_get_action_data shift only when success == 1, and in control_init_action_points store each action in its own slot (advance kIdx after every success; size the array for the final failed call)."
+  },
+  {
+   "id": "11",
+   "stage": 5,
+   "severity": "Medium",
+   "title": "Roadway weir reads its coefficient tables with the wrong variables, and keeps its last flow when the road is dry",
+   "where": "special_elements/roadway_weir_elements.f90 83-180",
+   "code": "if (HeadUp > zeroR) then\n    if (useVariableCoeff) cD = get_roadway_discharge_coeff &\n        (HeadUp, HeadDn, RoadWidth, RoadSurf)\n    Flowrate = real(FlowDirection,8) * cD * RectangularBreadth * (HeadUp ** 1.5)\nend if\n...\nhOverL = HeadUp / RoadWidth\n    disCoeff = get_table_val(hOverL, Cd_LowPaved, N_Cd_LowPaved)\n...\n    dnHoverL = HeadDn / RoadWidth\n    subFactor = get_table_val(dnHoverL, Sf_Paved, N_Sf_Paved)",
+   "lean": "Roadway.lean. submergence_ignored: EPA reads the submergence table at HeadDn/HeadUp, SWMM5+ at HeadDn/RoadWidth. Since the table starts at 0.8, SWMM5+ applies no submergence until the tailwater is 80% of the road width. A 10 m road with 0.50 m upstream and 0.49 m downstream gives factor 0.60 in EPA and 1.00 in SWMM5+, so the flow is 67% high. stale_flow_when_dry: with HeadUp <= 0 the stored flowrate is returned unchanged. low_table_wrong_axis: the low-head table (x = head in ft, 0 to 4) is read at h/L <= 0.15.",
+   "engine": "FULL RUN of extran4_roadway.inp (probe build): calls with HeadUp < 0 keep a non-zero flow (1.2e-7 m3/s, the last wet value). In this model the head recedes smoothly to the road, so the stale value is small. A model whose head crosses the road in one step would keep a larger flow. The model's tailwater never rises above the road, so the submergence error is not exercised here.",
+   "impact": "Roadway overtopping flows without submergence reduction (too high when the tailwater is high), a slightly low free-flow coefficient, and flow that does not stop when the water falls below the road.",
+   "fix": "Read the low table at HeadUp (in the table's units), the submergence table at HeadDn/HeadUp, and set Flowrate = 0 when HeadUp <= 0, as roadway.c does."
+  },
+  {
+   "id": "12",
+   "stage": 6,
+   "severity": "Medium",
+   "title": "Rectangular-round conduit: the top width in the rounded bottom uses the arc's depth as its radius",
+   "where": "geometry/rectangular_round_conduit.f90 116-144 (rect_round_topwidth_from_depth) and geometry/geometry_lowlevel.f90 1363-1390 (llgeo_rect_round_topwidth_from_depth_singular)",
+   "code": "yBot        => elemSGR(:,esgr_Rectangular_Round_Ybot)\nrBot        => elemSGR(:,esgr_Rectangular_Round_Ybot) \n...\nelsewhere (depth(thisP) <= yBot(thisP)) \n    !% --- bottom circular section\n    topwidth(thisP) = twoR * sqrt(depth(thisP) * (twoR * rBot(thisP) - depth(thisP)))",
+   "lean": "Geometry.lean. rect_round_topwidth_uses_ybot: the coded width is the chord of a circle of radius yBot. rect_round_topwidth_ok_iff_semicircle: at the top of the arc the coded width equals the conduit width only when the bottom is a semicircle (rBot = wMax/2). rect_round_example: 1.0 m wide, 0.625 m bottom radius (yBot = 0.25 m): at the top of the arc the code gives 0.5 m against 1.0 m; at mid-arc 0.43 m against 0.75 m.",
+   "engine": "FULL RUN of rect_round.inp (two 100 m RECT_ROUND conduits, 1.5 m high, 1.0 m wide, 0.625 m bottom radius, 0.03 m3/s): in every call in the arc the coded top width is 0.59 to 0.63 of the true chord width, for example 0.407 m against 0.693 m at 0.105 m depth.",
+   "impact": "Top width feeds the hydraulic depth A/T (er_EllDepth) used for wave speed, the time step and the Froude number, and the face flow limiters. In the arc A/T is overstated by up to 1/0.63 (about 1.6), so the wave speed is about 25% high and the time step correspondingly short. Areas and volumes are not affected. Only RECT_ROUND conduits with a bottom that is not a semicircle.",
+   "fix": "Point rBot at esgr_Rectangular_Round_Rbot in both routines (one character pair each)."
+  },
+  {
+   "id": "13",
+   "stage": 6,
+   "severity": "High",
+   "title": "Filled circular conduit: the sediment perimeter is scaled by the flow section's hydraulic radius, and conduits filled above the midpoint cannot start",
+   "where": "initialization/ic_lowlevel.f90 5175-5205 (filled circular block); fullHydRadius => er_FullHydRadius, set at 4993 from the link",
+   "code": "bottomHydRadius                                             &\n    = llgeo_tabular_from_depth_singular                     &\n        (mm, elemR(mm,er_SedimentDepth), fullHydRadius(mm), &\n        setting%ZeroValue%Depth, zeroR, RCirc )   \n...\nelemSGR(mm,esgr_Filled_Circular_bottomPerimeter) &\n    = elemSGR(mm,esgr_Filled_Circular_bottomArea) / bottomHydRadius",
+   "lean": "Geometry.lean. filled_sediment_perimeter: the coded flow perimeter equals the true one (P_total - P_sed + T_sed) if and only if the radius used equals D/4, the whole-pipe value RCirc is normalised by. filled_perimeter_negative_example: with the engine's values for a 1.0 m pipe and 0.8 m of sediment (link FullHydRadius 0.0719 m), the coded flow perimeter at zero water depth is negative (about -5.5 m) where the true value is 0.8 m.",
+   "engine": "FULL RUNS of a 1.0 m FILLED_CIRCULAR model: with 0.3 m and 0.45 m of sediment it runs; with 0.55, 0.6 and 0.8 m it stops in IC_uniformtable_array (CODE ERROR in geometry processing for uniform table, relative error 0.017 to 0.019 against tolerance 0.001, crash point 698731). The engine shows FullHydRadius(link) = 0.197 m (0.3 m sediment), 0.131 m (0.6 m) and 0.072 m (0.8 m) where D/4 = 0.25 m. With the lookup normalised by D/4 all three models start and run every step (engine-run/port/FIXTEST.md).",
+   "impact": "Above the midpoint: the model cannot run. Below it: the sediment arc is overstated by 0.25/rFull, so the flow perimeter is too small and the hydraulic radius too large (at 0.3 m of sediment the perimeter at the sediment surface is about 0.61 m against 0.92 m), and the conveyance is too high. The full perimeter and full hydraulic radius stored for the element carry the same error.",
+   "fix": "Use elemSGR(mm,esgr_Filled_Circular_TotalPipeHydRadius) (D/4) in the bottomHydRadius lookup, as EPA's xsect.c does with rFull = 0.25 yFull before it revises the full values."
+  },
+  {
+   "id": "14",
+   "stage": 6,
+   "severity": "Medium",
+   "title": "Filled circular conduit: above the midpoint the top width is scaled by the sediment's top width instead of the diameter",
+   "where": "initialization/ic_lowlevel.f90 5225-5231; geometry/filled_circular_conduit.f90 107-143; geometry/geometry_lowlevel.f90 llgeo_filled_circular_topwidth_from_depth_singular",
+   "code": "!% --- solid fill level is above the midpoint, then max breadth for flow is at top of solid fill\nelemR(thisp,er_DepthAtBreadthMax)   = zeroR \nelemR(thisP,er_BreadthMax)          = elemSGR(thisP,esgr_Filled_Circular_bottomTopwidth)\n...\ncall xsect_table_lookup &\n    (topwidth, YoverYfull, TCirc, thisP)      \n!% --- get the topwidth by multiplying the T/Tmax with max breadth\ntopwidth(thisP) = max(topwidth(thisP) * breadthMax(thisP), setting%ZeroValue%Topwidth)",
+   "lean": "Geometry.lean. filled_topwidth_scale: D^2 - Bsed^2 = (D - 2s)^2 with Bsed = 2*sqrt(s(D - s)), so the sediment's top width is below the diameter for every sediment depth except D/2, and the coded top width is the true one times Bsed/D. filled_topwidth_example: 0.8 m of sediment in a 1.0 m pipe gives Bsed = 0.8 m.",
+   "engine": "FULL RUN with 0.8 m of sediment, after the finding 13 fix so the model starts: the coded top width is 0.800 of the circle's at every traced depth (0.640 m against 0.800 m at the sediment surface). With 0.3 m of sediment (below the midpoint, BreadthMax = D) the two agree to 0.02%.",
+   "impact": "Hidden today behind finding 13. Once 13 is fixed, the top width is low by the factor Bsed/D, which feeds the hydraulic depth, wave speed and limiters as in finding 12. EPA keeps wMax at the full diameter (xsect.c FILLED_CIRCULAR).",
+   "fix": "Multiply by esgr_Filled_Circular_TotalPipeDiameter in both top-width routines, and keep er_BreadthMax for its other uses."
+  },
+  {
+   "id": "15",
+   "stage": 7,
+   "severity": "High",
+   "title": "Re-fetching an inflow table passes an uninitialised time to the pattern clock, and the run stops",
+   "where": "timeloop/boundary_conditions.f90 338-411 (bc_fetch_flow); interface.f90 2790-2878 (interface_get_next_inflow_time)",
+   "code": "real(8)             :: new_inflow_time\n...\nif (bc_level == 0) then\n    ...\n    new_inflow_time = BC%flowTimeseries(bc_idx, 1, brts_time)\nelse\n    !% --- on subsequent fetches we set the last value as the new first value\n    BC%flowTimeseries(bc_idx, 1, brts_time)  = BC%flowTimeseries(bc_idx, NN, brts_time)\n    BC%flowTimeseries(bc_idx, 1, brts_value) = BC%flowTimeseries(bc_idx, NN, brts_value)\nend if\ndo ii = 2, NN\n    new_inflow_time = interface_get_next_inflow_time(bc_idx, new_inflow_time,  timeEndEpoch)",
+   "lean": "TimeStep.lean. refetch_negative_interval: the re-fetched table seen in the engine (10800, 3600, 7200, 10800 s) has a first interval of -7200 s, so min(smallestTimeInterval, dt) in tl_limit_DT is negative.",
+   "engine": "FULL RUNS of dwf_free.inp (inflow node with an hourly dry-weather pattern; settings.json stores 4 BC time slots so the table is re-fetched every 3 hours). On re-fetch new_inflow_time holds 7.06e-313 (plain build) or NaN (-finit-real=snan), not the last stored time 10800 s. The next pattern time is taken from about 0 s, the table becomes 10800, 3600, 7200, 10800 s, the smallest BC interval is -7200 s, and the run stops at 10800.5 s with 'EXITING ON TIME STEP ERROR -- PROBABLY BLOWING UP DUE TO EXCESSIVE HEAD' (crash point 1123938) at CFL 0.45. Setting new_inflow_time to the last stored time on re-fetch lets the same model run all 12 hours. A run without a pattern re-fetches without harm.",
+   "impact": "Any inflow with a pattern whose table needs more than BC.TimeSlotsStored entries (default 1000: about 42 days of an hourly dry-weather pattern) stops at the first re-fetch, with a message that blames the hydraulics.",
+   "fix": "On a re-fetch set new_inflow_time = BC%flowTimeseries(bc_idx, 1, brts_time) after copying the last value down."
+  },
+  {
+   "id": "16",
+   "stage": 7,
+   "severity": "Medium",
+   "title": "Head boundary interpolation tests the time in the flow table",
+   "where": "timeloop/boundary_conditions.f90 690-697 (bc_interpolate_timeseries)",
+   "code": "if (Timeseries(bc_idx, lower_idx, brts_time) == tnow) then\n    interpout = Timeseries(bc_idx, lower_idx, brts_value)\n    return\nelseif (BC%flowTimeseries(bc_idx, upper_idx, brts_time) == tnow) then\n    interpout = Timeseries(bc_idx, upper_idx, brts_value)\n    return\nend if",
+   "lean": "TimeStep.lean. head_interp_uses_flow_table: stage 9.8 m at 0 s and 10.6 m at 3600 s, and a flow series with a point at 1800 s; at 1800 s the code returns 10.6 m where the interpolated stage is 10.2 m.",
+   "engine": "FULL RUN of two_tide_outfalls.inp (one inflow, two stage-series outfalls) with boundary_conditions.f90 compiled -fcheck=bounds: 'At line 694 ... Index 2 of dimension 1 of array bc%flowtimeseries above upper bound of 1'.",
+   "impact": "With more stage-series outfalls than inflow BCs the routine reads outside the flow table (undefined data, possible crash). Otherwise a stage jumps to its next value whenever the model time hits a time in the corresponding flow table.",
+   "fix": "Use Timeseries(bc_idx, upper_idx, brts_time) in the second test."
+  },
+  {
+   "id": "17",
+   "stage": 7,
+   "severity": "Medium",
+   "title": "The inflow-BC time-step limiter mixes per-BC arrays with the whole element depth column",
+   "where": "timeloop/timeloop.f90 1474-1603 (tl_limit_BCinflow_dt)",
+   "code": "where (BCQ > zeroR)\n    PlanArea = elemR(BCelemIdx,er_Length) * elemR(BCelemIdx,er_BreadthMax)\n    HeightRise = BCQ * thisDT / PlanArea\nendwhere\nwhere ((HeightRise > setting%SmallDepth%BCInflowSmallDepth)                   &\n    .and.                                                                     &\n    (elemR(:,er_Depth) < twoR * setting%SmallDepth%InflowSmallDepthMultiplier &\n                              * setting%SmallDepth%BCInflowSmallDepth))\n    DTlimit = setting%SmallDepth%InflowSmallDepthMultiplier  &\n            * setting%SmallDepth%LateralInflowSmallDepth * PlanArea / BCQ\nendwhere",
+   "lean": "None: this is array conformance, shown by the compiler's bounds check.",
+   "engine": "FULL RUN of two_tide_outfalls.inp with timeloop.f90 compiled -fcheck=bounds: 'At line 1543 ... Array bound mismatch for dimension 1 of array elemr (42/1)'. HeightRise has one entry per inflow BC; elemR(:,er_Depth) has one per element.",
+   "impact": "The depth test for inflow BC k reads element k, not the element the BC feeds (it should be elemR(BCelemIdx,er_Depth)). The limit itself uses the lateral-inflow small depth, not the BC one its test uses. Non-conforming Fortran, so the result depends on the compiler.",
+   "fix": "Index the depth by BCelemIdx and use BCInflowSmallDepth in the limit."
+  },
+  {
+   "id": "18",
+   "stage": 7,
+   "severity": "Low",
+   "title": "The head-BC inflow limiter stops at the first outfall that drains",
+   "where": "timeloop/timeloop.f90 1625-1640 (tl_limit_BChead_inflow_dt)",
+   "code": "do ii=1, N_headBCnode\n    ...\n    if (Qface .ge. zeroR) exit  !% --- no dt limit if this is an outflow",
+   "lean": "TimeStep.lean. limiter_exit_le: visiting every head BC never gives a larger step than the early exit. limiter_exit_example: outfall 1 drains, outfall 2 flows back and would allow 5 s; the code keeps 60 s.",
+   "engine": "FULL RUN of two_tide_outfalls.inp (probe build): outfall 2's stage rises above its pipe and flows back in (Qface -1.0e-4 to -2.3e-3 m3/s, upstream depth from 0.1 mm), while outfall 1 drains; the limiter skips outfall 2 on more than 1000 calls.",
+   "impact": "Backflow from a tide or stage at the second or later outfall is not limited while the first outfall drains, so a dry pipe can be filled faster than the limiter intends.",
+   "fix": "cycle instead of exit."
+  },
+  {
+   "id": "19",
+   "stage": 7,
+   "severity": "Medium",
+   "title": "Dry-weather patterns: the first pattern in the file is ignored, and weekends multiply the hourly and weekend factors",
+   "where": "interface/api.c 398-438 (api_get_flowBC); interface/interface.f90 2708-2745 (interface_get_BC_resolution)",
+   "code": "for(ii=0; ii<4; ii++)\n{\n    // jj is the pattern #\n    jj = Node[node_idx].dwfInflow->patterns[ii];\n    if (jj > 0)\n    {\n        ...\n            case HOURLY_PATTERN :\n                total_factor *= Pattern[jj].factor[thour];\n            case WEEKEND_PATTERN :\n                if ((tweekday == 1) || (tweekday == 7))\n                    total_factor *= Pattern[jj].factor[thour];",
+   "lean": "TimeStep.lean. dwf_pattern_zero_ignored: a pattern with index 0 gives factor 1. dwf_weekend_double: on a weekend with both patterns SWMM5+ gives hourly x weekend, EPA's inflow_getDwfInflow gives the weekend factor alone. dwf_weekday_agree: weekdays with indices above 0 agree.",
+   "engine": "FULL RUNS: dwf_pattern.inp (hourly pattern defined first) prints 'unexpected else in interface_get_BC_resolution at 3987044' and the inflow stays 0.09999 m3/s all day. dwf_pattern_second.inp (same pattern, defined second) starts at 0.075 m3/s and follows the pattern.",
+   "impact": "A model whose dry-weather pattern is the first one in [PATTERNS] runs with no pattern at all, and weekend flows are wrong wherever both an hourly and a weekend pattern are used. The external-inflow branch of the same routine tests pp >= 0, as EPA does.",
+   "fix": "Test jj >= 0 (and p1..p4 >= 0 in interface_get_BC_resolution), and use the weekend factor in place of the hourly one on weekends."
+  },
+  {
+   "id": "20",
+   "stage": 7,
+   "severity": "Low",
+   "title": "Settings file: CFL_inflow_max is stored into CFL_lo, and the template's CFL keys are never read",
+   "where": "definitions/define_settings.f90 2550-2553; definitions/settings_full_template.json 252-262",
+   "code": "!%                       CFL_inflow_max\ncall json%get('VariableDT.CFL_inflow_max', real_value, found)\nif (found) setting%VariableDT%CFL_lo = real_value\n...\n\"VariableDT\" : {\n    \"CFL_hi_max\" : 0.6,\n    \"CFL_target\" : 0.5,\n    \"CFL_lo_max\" : 0.4,\n    \"CFL_inflow_max\" : 0.4,",
+   "lean": "None (settings reading).",
+   "engine": "Not run. Read from the code: the reader looks for VariableDT.CFL_hi and VariableDT.CFL_lo, the template writes CFL_hi_max and CFL_lo_max, and with JSON_CheckAllInputYN on the run would stop on the missing keys.",
+   "impact": "A user who sets CFL_inflow_max changes the lower CFL band instead, and cannot change CFL_inflow_max at all. The template's CFL_hi_max and CFL_lo_max have no effect. The shipped values happen to equal the defaults (0.4), so nothing changes until someone edits them.",
+   "fix": "Store CFL_inflow_max into CFL_inflow_max, and make the key names match."
+  }
+ ],
+ "observations": [
+  {
+   "id": "O1",
+   "title": "The junction conservation fix stops on a condition the algebra does not need",
+   "text": "lljunction_conservation_fix crashes when the inflow and outflow areas are both below ZeroValue%Area, even when the storage area is positive. fix_storage_only proves the fix is still exact then, with the whole residual going to storage. Reachability is not shown."
+  },
+  {
+   "id": "O2",
+   "title": "V-filter coefficient is not range-checked",
+   "text": "Adjust%Flowrate%Coef is read from the settings file with no bounds (define_settings.f90 1009). vfilter_amplifies: for Coef > 2 the filter flips the spike and makes it larger."
+  },
+  {
+   "id": "O3",
+   "title": "Quadratic correction in the first two table cells can make a lookup non-monotone",
+   "text": "quad_lookup_dips: for the non-decreasing table 0, 1, 1, 5, the lookup halfway through cell 2 gives 0.5, below the 1 at the cell start. This is the EPA SWMM lookup algorithm, so it is inherited. Built-in shapes are smooth and do not trigger it. An irregular transect with a flat bench and then a steep bank in its lowest few percent of depth can."
+  },
+  {
+   "id": "O4",
+   "title": "Small/zero-depth face flux routines are initialisation-only",
+   "text": "adjust_zero_and_small_depth_face is called only from initial_condition.f90 483. During the run, small depth is handled by the element momentum cutoff, the face flowrate limiter (Limiter.lean) and the zero-volume clamp (Budget.lean). Worth knowing if anyone expects these routines to act every step."
+  },
+  {
+   "id": "O5",
+   "title": "Building SWMM5+ with gfortran",
+   "text": "SWMM5+ builds and runs under gfortran 13 with -fcoarray=single after Intel-only syntax is rewritten (engine-run/port/PATCHES.md). Most edits are dotted component access, (/a:b/) range constructors, logicals compared with ==, integers used as logicals, inquire(DIRECTORY=), ifport, fseek. One is non-conforming Fortran that Intel tolerates: an assignment to a possibly unallocated array, BC%headI and BC%flowI in util_key_default_bc. Under gfortran every run ends with a heap-corruption abort in the HDF5 static-dataset writer at finalisation (output.f90 4760). That is not investigated and may be a port artifact. It is why the engine checks use a probe trace instead of output files."
+  },
+  {
+   "id": "O6",
+   "title": "Geometry details that are not findings",
+   "text": "llgeo_rect_round_area_from_depth_singular declares theta as default real (single precision); the area error from that is 1e-4 relative at 0.1 mm depth and below 1e-6 above 1 cm, so it is harmless. llgeo_rect_round_perimeter_from_depth_singular tests depth < yBot and then depth > yBot, and llgeo_rectangular_closed_perimeter_from_depth_singular tests depth < ZeroValue%Depth and then depth > ZeroValue%Depth, so a depth exactly equal to the break falls through to the full-conduit perimeter (perimeter_gap in Geometry.lean); the depth clamps use 0.99*ZeroValue%Depth, so this needs an exact hit. The circular-family tables in define_xsect_tables.f90 are written as default-real literals, so they carry single-precision values (about 1e-8 relative). The power-function channel is stubbed (stop 5098734 / 66908731). Trapezoidal depth-from-volume divides by the mean side slope and has no guard for two vertical sides (not run)."
+  },
+  {
+   "id": "O7",
+   "title": "Boundary-condition and time-step details that are not findings",
+   "text": "Negative inflow values are set to 0 by flowValue = abs(max(flowValue, 0)); the 'ILLEGAL NEGATIVE INFLOW' check after it can never fire (negative_check_dead), and EPA SWMM accepts negative inflows. Pattern values are interpolated linearly between the times the BC table stores, so an hourly dry-weather pattern becomes a ramp where EPA holds each hour's value; daily volumes agree, timing shifts by up to half an hour. tl_roundoff_DT's comments say two and three decimal places where the code keeps one and two (roundDT_one_decimal), and 5.99 s becomes 5 s. tl_DT_standard leaves minCFL unset when Limiter.Dt.UseLimitMaxYN is false (the default is true). The fail-on-minimum check uses newDT <= Minimum, so any step the minimum limiter sets ends the run when FailOnMinYN is on (the default)."
+  }
+ ],
+ "limits": [
+  "Exact rationals, not IEEE floating point. Lean defines x/0 = 0, so every theorem that divides carries a nonzero hypothesis, and the Fortran divisions by zero are checked with gfortran.",
+  "SWMM5+ has been built and run with gfortran (single image), not with Intel ifx on several images. Findings 3, 4, 5, 10 to 19 were seen in full runs of the SWMM5+ test models and small SI models through a probe build. Findings 1, 2, 6, 7 and 8 rest on the Lean proofs plus gfortran runs of the copied lines.",
+  "Real powers (h^1.5, r^0.385) are treated as abstract monotone laws. The counterexamples avoid them by substitution or by raising both sides to a power.",
+  "Not yet modelled: storage-unit geometry, the irregular transect builder, air entrapment, initialisation, and the coarray image synchronisation of shared faces. Pumps and culverts cannot run in this commit."
+ ],
+ "ai": "Claude (Anthropic, Opus 5.5) did this work at Bob Dickinson's request: it chose the kernels, wrote every Lean definition, theorem and proof, wrote and ran the gfortran probes, and drafted this document. The Lean kernel checks each proof. The readings of the Fortran and the severity ratings are Claude's judgment and can be wrong. Bob is responsible for what is published."
+}

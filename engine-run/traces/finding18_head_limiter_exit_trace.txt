@@ -1,0 +1,9 @@
+# Finding 18: two_tide_outfalls.inp, plain probe build (every 200th skipped call)
+F16 head BC  2 of  2 has inflow Qface -1.0471E-04 depth upstream  1.0169E-04 but BC 1 has Qface  4.2921E-06 so the dt limiter never reaches it; skipped calls so far        1
+F16 head BC  2 of  2 has inflow Qface -1.4184E-03 depth upstream  1.3726E-03 but BC 1 has Qface  3.7479E-05 so the dt limiter never reaches it; skipped calls so far      201
+F16 head BC  2 of  2 has inflow Qface -1.6051E-03 depth upstream  7.9842E-03 but BC 1 has Qface  9.3432E-05 so the dt limiter never reaches it; skipped calls so far      401
+F16 head BC  2 of  2 has inflow Qface -1.8048E-03 depth upstream  1.8150E-02 but BC 1 has Qface  7.1515E-04 so the dt limiter never reaches it; skipped calls so far      601
+F16 head BC  2 of  2 has inflow Qface -2.0484E-03 depth upstream  2.9889E-02 but BC 1 has Qface  1.0296E-03 so the dt limiter never reaches it; skipped calls so far      801
+F16 head BC  2 of  2 has inflow Qface -2.3184E-03 depth upstream  4.1907E-02 but BC 1 has Qface  1.3550E-03 so the dt limiter never reaches it; skipped calls so far     1001
+F16 head BC  2 of  2 has inflow Qface -2.6011E-03 depth upstream  5.3923E-02 but BC 1 has Qface  1.8081E-03 so the dt limiter never reaches it; skipped calls so far     1201
+F16 head BC  2 of  2 has inflow Qface -2.8768E-03 depth upstream  6.5309E-02 but BC 1 has Qface  2.3469E-03 so the dt limiter never reaches it; skipped calls so far     1401

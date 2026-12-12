@@ -1,0 +1,121 @@
+F12 roadway WET elem   923 HeadUp  7.4946E-06 HeadDn -1.0357E+00 RoadWidth  3.0480E+00 cD  1.5700E+00 Flowrate  2.9455E-08
+F12 roadway WET elem   923 HeadUp  9.5896E-05 HeadDn -5.2301E-01 RoadWidth  3.0480E+00 cD  1.5700E+00 Flowrate  1.3482E-06
+F12 roadway WET elem   923 HeadUp  1.8363E-04 HeadDn -9.0792E-01 RoadWidth  3.0480E+00 cD  1.5700E+00 Flowrate  3.5722E-06
+F12 roadway WET elem   923 HeadUp  2.7113E-04 HeadDn -1.0041E+00 RoadWidth  3.0480E+00 cD  1.5700E+00 Flowrate  6.4094E-06
+F12 roadway WET elem   923 HeadUp  3.5874E-04 HeadDn -1.0282E+00 RoadWidth  3.0480E+00 cD  1.5700E+00 Flowrate  9.7546E-06
+F12 roadway WET elem   923 HeadUp  4.4661E-04 HeadDn -1.0342E+00 RoadWidth  3.0480E+00 cD  1.5700E+00 Flowrate  1.3550E-05
+F12 roadway WET elem   923 HeadUp  5.3477E-04 HeadDn -1.0357E+00 RoadWidth  3.0480E+00 cD  1.5701E+00 Flowrate  1.7754E-05
+F12 roadway WET elem   923 HeadUp  6.3357E-04 HeadDn -5.2275E-01 RoadWidth  3.0480E+00 cD  1.5701E+00 Flowrate  2.2895E-05
+F12 roadway WET elem   923 HeadUp  7.3113E-04 HeadDn -9.0785E-01 RoadWidth  3.0480E+00 cD  1.5701E+00 Flowrate  2.8382E-05
+F12 roadway WET elem   923 HeadUp  8.2300E-04 HeadDn -1.0041E+00 RoadWidth  3.0480E+00 cD  1.5701E+00 Flowrate  3.3897E-05
+F12 roadway WET elem   923 HeadUp  9.1259E-04 HeadDn -1.0282E+00 RoadWidth  3.0480E+00 cD  1.5701E+00 Flowrate  3.9580E-05
+F12 roadway WET elem   923 HeadUp  1.0009E-03 HeadDn -1.0342E+00 RoadWidth  3.0480E+00 cD  1.5701E+00 Flowrate  4.5464E-05
+F12 roadway WET elem   923 HeadUp  1.0886E-03 HeadDn -1.0357E+00 RoadWidth  3.0480E+00 cD  1.5701E+00 Flowrate  5.1565E-05
+F12 roadway WET elem   923 HeadUp  1.1760E-03 HeadDn -5.2247E-01 RoadWidth  3.0480E+00 cD  1.5701E+00 Flowrate  5.7902E-05
+F12 roadway WET elem   923 HeadUp  1.2636E-03 HeadDn -9.0778E-01 RoadWidth  3.0480E+00 cD  1.5701E+00 Flowrate  6.4486E-05
+F12 roadway WET elem   923 HeadUp  1.3514E-03 HeadDn -1.0041E+00 RoadWidth  3.0480E+00 cD  1.5701E+00 Flowrate  7.1324E-05
+F12 roadway WET elem   923 HeadUp  1.4395E-03 HeadDn -1.0282E+00 RoadWidth  3.0480E+00 cD  1.5701E+00 Flowrate  7.8412E-05
+F12 roadway WET elem   923 HeadUp  1.5382E-03 HeadDn -1.0342E+00 RoadWidth  3.0480E+00 cD  1.5702E+00 Flowrate  8.6617E-05
+F12 roadway WET elem   923 HeadUp  1.6357E-03 HeadDn -1.0357E+00 RoadWidth  3.0480E+00 cD  1.5702E+00 Flowrate  9.4981E-05
+F12 roadway WET elem   923 HeadUp  1.7275E-03 HeadDn -5.2220E-01 RoadWidth  3.0480E+00 cD  1.5702E+00 Flowrate  1.0309E-04
+F12 roadway WET elem   923 HeadUp  1.8170E-03 HeadDn -9.0771E-01 RoadWidth  3.0480E+00 cD  1.5702E+00 Flowrate  1.1121E-04
+F12 roadway WET elem   923 HeadUp  1.9053E-03 HeadDn -1.0041E+00 RoadWidth  3.0480E+00 cD  1.5702E+00 Flowrate  1.1941E-04
+F12 roadway WET elem   923 HeadUp  1.9929E-03 HeadDn -1.0282E+00 RoadWidth  3.0480E+00 cD  1.5702E+00 Flowrate  1.2774E-04
+F12 roadway WET elem   923 HeadUp  2.0803E-03 HeadDn -1.0342E+00 RoadWidth  3.0480E+00 cD  1.5702E+00 Flowrate  1.3623E-04
+F12 roadway WET elem   923 HeadUp  2.1678E-03 HeadDn -1.0357E+00 RoadWidth  3.0480E+00 cD  1.5702E+00 Flowrate  1.4491E-04
+F12 roadway WET elem   923 HeadUp  2.2555E-03 HeadDn -5.2193E-01 RoadWidth  3.0480E+00 cD  1.5702E+00 Flowrate  1.5380E-04
+F12 roadway WET elem   923 HeadUp  2.3436E-03 HeadDn -9.0765E-01 RoadWidth  3.0480E+00 cD  1.5702E+00 Flowrate  1.6290E-04
+F12 roadway WET elem   923 HeadUp  2.4422E-03 HeadDn -1.0041E+00 RoadWidth  3.0480E+00 cD  1.5702E+00 Flowrate  1.7329E-04
+F12 roadway WET elem   923 HeadUp  2.5396E-03 HeadDn -1.0282E+00 RoadWidth  3.0480E+00 cD  1.5703E+00 Flowrate  1.8377E-04
+F12 roadway WET elem   923 HeadUp  2.6314E-03 HeadDn -1.0342E+00 RoadWidth  3.0480E+00 cD  1.5703E+00 Flowrate  1.9382E-04
+F12 roadway WET elem   923 HeadUp  2.7209E-03 HeadDn -1.0357E+00 RoadWidth  3.0480E+00 cD  1.5703E+00 Flowrate  2.0378E-04
+F12 roadway WET elem   923 HeadUp  2.8091E-03 HeadDn -5.2166E-01 RoadWidth  3.0480E+00 cD  1.5703E+00 Flowrate  2.1377E-04
+F12 roadway WET elem   923 HeadUp  2.8966E-03 HeadDn -9.0758E-01 RoadWidth  3.0480E+00 cD  1.5703E+00 Flowrate  2.2385E-04
+F12 roadway WET elem   923 HeadUp  2.9839E-03 HeadDn -1.0041E+00 RoadWidth  3.0480E+00 cD  1.5703E+00 Flowrate  2.3405E-04
+F12 roadway WET elem   923 HeadUp  3.0714E-03 HeadDn -1.0282E+00 RoadWidth  3.0480E+00 cD  1.5703E+00 Flowrate  2.4441E-04
+F12 roadway WET elem   923 HeadUp  3.1591E-03 HeadDn -1.0342E+00 RoadWidth  3.0480E+00 cD  1.5703E+00 Flowrate  2.5495E-04
+F12 roadway WET elem   923 HeadUp  3.2470E-03 HeadDn -1.0357E+00 RoadWidth  3.0480E+00 cD  1.5703E+00 Flowrate  2.6568E-04
+F12 roadway WET elem   923 HeadUp  3.3457E-03 HeadDn -5.2139E-01 RoadWidth  3.0480E+00 cD  1.5703E+00 Flowrate  2.7787E-04
+F12 roadway WET elem   923 HeadUp  3.4430E-03 HeadDn -9.0751E-01 RoadWidth  3.0480E+00 cD  1.5703E+00 Flowrate  2.9009E-04
+F12 roadway WET elem   923 HeadUp  3.5347E-03 HeadDn -1.0040E+00 RoadWidth  3.0480E+00 cD  1.5703E+00 Flowrate  3.0176E-04
+F12 roadway WET elem   923 HeadUp  3.6241E-03 HeadDn -1.0282E+00 RoadWidth  3.0480E+00 cD  1.5704E+00 Flowrate  3.1328E-04
+F12 roadway WET elem   923 HeadUp  3.7123E-03 HeadDn -1.0342E+00 RoadWidth  3.0480E+00 cD  1.5704E+00 Flowrate  3.2479E-04
+F12 roadway WET elem   923 HeadUp  3.7998E-03 HeadDn -1.0357E+00 RoadWidth  3.0480E+00 cD  1.5704E+00 Flowrate  3.3634E-04
+F12 roadway WET elem   923 HeadUp  3.8870E-03 HeadDn -5.2112E-01 RoadWidth  3.0480E+00 cD  1.5704E+00 Flowrate  3.4799E-04
+F12 roadway WET elem   923 HeadUp  3.9744E-03 HeadDn -9.0744E-01 RoadWidth  3.0480E+00 cD  1.5704E+00 Flowrate  3.5979E-04
+F12 roadway WET elem   923 HeadUp  4.0620E-03 HeadDn -1.0040E+00 RoadWidth  3.0480E+00 cD  1.5704E+00 Flowrate  3.7176E-04
+F12 roadway WET elem   923 HeadUp  4.1500E-03 HeadDn -1.0282E+00 RoadWidth  3.0480E+00 cD  1.5704E+00 Flowrate  3.8390E-04
+F12 roadway WET elem   923 HeadUp  4.2485E-03 HeadDn -1.0342E+00 RoadWidth  3.0480E+00 cD  1.5704E+00 Flowrate  3.9766E-04
+F12 roadway WET elem   923 HeadUp  4.3458E-03 HeadDn -1.0357E+00 RoadWidth  3.0480E+00 cD  1.5704E+00 Flowrate  4.1140E-04
+F12 roadway WET elem   923 HeadUp  4.4375E-03 HeadDn -5.2084E-01 RoadWidth  3.0480E+00 cD  1.5704E+00 Flowrate  4.2448E-04
+F12 roadway WET elem   923 HeadUp  4.5268E-03 HeadDn -9.0737E-01 RoadWidth  3.0480E+00 cD  1.5704E+00 Flowrate  4.3737E-04
+F12 roadway WET elem   923 HeadUp  4.6149E-03 HeadDn -1.0040E+00 RoadWidth  3.0480E+00 cD  1.5705E+00 Flowrate  4.5020E-04
+F12 roadway WET elem   923 HeadUp  4.7024E-03 HeadDn -1.0282E+00 RoadWidth  3.0480E+00 cD  1.5705E+00 Flowrate  4.6306E-04
+F12 roadway WET elem   923 HeadUp  4.7896E-03 HeadDn -1.0342E+00 RoadWidth  3.0480E+00 cD  1.5705E+00 Flowrate  4.7601E-04
+F12 roadway WET elem   923 HeadUp  4.8769E-03 HeadDn -1.0357E+00 RoadWidth  3.0480E+00 cD  1.5705E+00 Flowrate  4.8909E-04
+F12 roadway WET elem   923 HeadUp  4.9645E-03 HeadDn -5.2058E-01 RoadWidth  3.0480E+00 cD  1.5705E+00 Flowrate  5.0233E-04
+F12 roadway WET elem   923 HeadUp  5.0524E-03 HeadDn -9.0731E-01 RoadWidth  3.0480E+00 cD  1.5705E+00 Flowrate  5.1573E-04
+F12 roadway WET elem   923 HeadUp  5.1509E-03 HeadDn -1.0040E+00 RoadWidth  3.0480E+00 cD  1.5705E+00 Flowrate  5.3088E-04
+F12 roadway WET elem   923 HeadUp  5.2481E-03 HeadDn -1.0282E+00 RoadWidth  3.0480E+00 cD  1.5705E+00 Flowrate  5.4599E-04
+F12 roadway WET elem   923 HeadUp  5.3397E-03 HeadDn -1.0342E+00 RoadWidth  3.0480E+00 cD  1.5705E+00 Flowrate  5.6035E-04
+F12 roadway DRY elem   923 HeadUp -2.7464E-05 HeadDn -2.8753E-01 RoadWidth  3.0480E+00 cD  4.4168E-01 Flowrate_kept  1.2341E-07 dry calls so far  1.0000E+00
+F5 drying JM    56 V0  1.0960E-06 Vdelta -7.5545E-07 Qout -1.5695E-04 dt  1.2000E-01 Qproportion  4.0111E-02 Qnet_returned -1.6608E-04 V0+Qnet*dt -1.8834E-05
+F5 drying JM    56 V0  8.6429E-07 Vdelta -9.8460E-07 Qout -1.5655E-04 dt  1.2000E-01 Qproportion  5.2412E-02 Qnet_returned -1.6375E-04 V0+Qnet*dt -1.8786E-05
+F5 drying JM    56 V0  2.5216E-07 Vdelta -1.6128E-06 Qout -1.5630E-04 dt  1.2000E-01 Qproportion  8.5990E-02 Qnet_returned -1.5840E-04 V0+Qnet*dt -1.8756E-05
+F5 drying JM    56 V0  5.9654E-07 Vdelta -1.1937E-06 Qout -1.5604E-04 dt  1.2000E-01 Qproportion  6.3749E-02 Qnet_returned -1.6101E-04 V0+Qnet*dt -1.8725E-05
+F5 drying JM    56 V0  8.8667E-06 Vdelta -6.2918E-07 Qout -1.5572E-04 dt  1.2000E-01 Qproportion  3.3670E-02 Qnet_returned -2.2961E-04 V0+Qnet*dt -1.8686E-05
+F5 drying JM    56 V0  6.5263E-07 Vdelta -1.2956E-06 Qout -1.5585E-04 dt  1.2000E-01 Qproportion  6.9276E-02 Qnet_returned -1.6129E-04 V0+Qnet*dt -1.8702E-05
+F5 drying JM    56 V0  3.1876E-08 Vdelta -1.9438E-06 Qout -1.5568E-04 dt  1.2000E-01 Qproportion  1.0405E-01 Qnet_returned -1.5594E-04 V0+Qnet*dt -1.8681E-05
+F5 drying JM    56 V0  4.3346E-06 Vdelta -5.1266E-06 Qout -1.5536E-04 dt  1.2000E-01 Qproportion  2.7499E-01 Qnet_returned -1.9148E-04 V0+Qnet*dt -1.8643E-05
+F5 drying JM    56 V0  3.1801E-07 Vdelta -1.0637E-06 Qout -1.5502E-04 dt  1.2000E-01 Qproportion  5.7180E-02 Qnet_returned -1.5767E-04 V0+Qnet*dt -1.8603E-05
+F5 drying JM    56 V0  4.4834E-07 Vdelta -9.9860E-07 Qout -1.5508E-04 dt  1.2000E-01 Qproportion  5.3662E-02 Qnet_returned -1.5881E-04 V0+Qnet*dt -1.8609E-05
+F5 drying JM    56 V0  5.8842E-06 Vdelta -3.5094E-06 Qout -1.5495E-04 dt  1.2000E-01 Qproportion  1.8874E-01 Qnet_returned -2.0398E-04 V0+Qnet*dt -1.8594E-05
+F5 drying JM    56 V0  1.0710E-06 Vdelta -7.6952E-07 Qout -1.5483E-04 dt  1.2000E-01 Qproportion  4.1418E-02 Qnet_returned -1.6375E-04 V0+Qnet*dt -1.8579E-05
+F5 drying JM    56 V0  1.5920E-06 Vdelta -2.9765E-07 Qout -1.5477E-04 dt  1.2000E-01 Qproportion  1.6027E-02 Qnet_returned -1.6803E-04 V0+Qnet*dt -1.8572E-05
+F5 drying JM    56 V0  7.6559E-06 Vdelta -1.7462E-06 Qout -1.5445E-04 dt  1.2000E-01 Qproportion  9.4219E-02 Qnet_returned -2.1824E-04 V0+Qnet*dt -1.8533E-05
+F5 drying JM    56 V0  7.5075E-07 Vdelta -9.7020E-07 Qout -1.5441E-04 dt  1.2000E-01 Qproportion  5.2362E-02 Qnet_returned -1.6066E-04 V0+Qnet*dt -1.8529E-05
+F5 drying JM    56 V0  1.0920E-06 Vdelta -6.6683E-07 Qout -1.5426E-04 dt  1.2000E-01 Qproportion  3.6023E-02 Qnet_returned -1.6336E-04 V0+Qnet*dt -1.8511E-05
+F5 drying JM    56 V0  1.7750E-06 Vdelta -3.5171E-07 Qout -1.5423E-04 dt  1.4000E-01 Qproportion  1.6289E-02 Qnet_returned -1.6691E-04 V0+Qnet*dt -2.1592E-05
+F5 drying JM    56 V0  1.5020E-06 Vdelta -1.5017E-07 Qout -1.5397E-04 dt  1.2000E-01 Qproportion  8.1276E-03 Qnet_returned -1.6648E-04 V0+Qnet*dt -1.8476E-05
+F5 drying JM    56 V0  1.1876E-06 Vdelta -9.2450E-07 Qout -1.5398E-04 dt  1.4000E-01 Qproportion  4.2886E-02 Qnet_returned -1.6246E-04 V0+Qnet*dt -2.1557E-05
+F5 drying JM    56 V0  5.2933E-07 Vdelta -1.1047E-06 Qout -1.5364E-04 dt  1.2000E-01 Qproportion  5.9922E-02 Qnet_returned -1.5805E-04 V0+Qnet*dt -1.8436E-05
+F5 drying JM    56 V0  1.1706E-06 Vdelta -5.7261E-07 Qout -1.5335E-04 dt  1.2000E-01 Qproportion  3.1118E-02 Qnet_returned -1.6310E-04 V0+Qnet*dt -1.8401E-05
+F5 drying JM    56 V0  1.0781E-06 Vdelta -1.1013E-06 Qout -1.5363E-04 dt  1.4000E-01 Qproportion  5.1203E-02 Qnet_returned -1.6133E-04 V0+Qnet*dt -2.1508E-05
+F5 drying JM    56 V0  8.9972E-07 Vdelta -1.0406E-06 Qout -1.5312E-04 dt  1.2000E-01 Qproportion  5.6631E-02 Qnet_returned -1.6062E-04 V0+Qnet*dt -1.8375E-05
+F5 drying JM    56 V0  6.3409E-07 Vdelta -1.4022E-06 Qout -1.5278E-04 dt  1.2000E-01 Qproportion  7.6483E-02 Qnet_returned -1.5806E-04 V0+Qnet*dt -1.8333E-05
+F5 drying JM    56 V0  6.8369E-07 Vdelta -5.4421E-07 Qout -1.5259E-04 dt  1.2000E-01 Qproportion  2.9722E-02 Qnet_returned -1.5828E-04 V0+Qnet*dt -1.8310E-05
+F5 drying JM    56 V0  7.0790E-07 Vdelta -4.8371E-07 Qout -1.5247E-04 dt  1.2000E-01 Qproportion  2.6437E-02 Qnet_returned -1.5837E-04 V0+Qnet*dt -1.8297E-05
+F5 drying JM    56 V0  5.7041E-07 Vdelta -1.2719E-06 Qout -1.5243E-04 dt  1.3000E-01 Qproportion  6.4186E-02 Qnet_returned -1.5682E-04 V0+Qnet*dt -1.9816E-05
+F5 drying JM    56 V0  1.4427E-06 Vdelta -6.9020E-07 Qout -1.5227E-04 dt  1.2000E-01 Qproportion  3.7773E-02 Qnet_returned -1.6429E-04 V0+Qnet*dt -1.8272E-05
+F5 drying JM    56 V0  9.1715E-07 Vdelta -8.1318E-06 Qout -1.5208E-04 dt  1.2000E-01 Qproportion  4.4560E-01 Qnet_returned -1.5972E-04 V0+Qnet*dt -1.8249E-05
+F5 drying JM    56 V0  9.5187E-07 Vdelta -1.1653E-06 Qout -1.5140E-04 dt  1.2000E-01 Qproportion  6.4140E-02 Qnet_returned -1.5933E-04 V0+Qnet*dt -1.8168E-05
+F5 drying JM    56 V0  1.8505E-06 Vdelta -7.8568E-07 Qout -1.5186E-04 dt  1.4000E-01 Qproportion  3.6956E-02 Qnet_returned -1.6508E-04 V0+Qnet*dt -2.1260E-05
+F5 drying JM    56 V0  2.2995E-06 Vdelta -6.5828E-06 Qout -1.5183E-04 dt  1.2000E-01 Qproportion  3.6130E-01 Qnet_returned -1.7099E-04 V0+Qnet*dt -1.8220E-05
+F5 drying JM    56 V0  1.7336E-06 Vdelta -7.0758E-07 Qout -1.5159E-04 dt  1.4000E-01 Qproportion  3.3340E-02 Qnet_returned -1.6398E-04 V0+Qnet*dt -2.1223E-05
+F5 drying JM    56 V0  2.4569E-06 Vdelta -6.4222E-06 Qout -1.5160E-04 dt  1.2000E-01 Qproportion  3.5302E-01 Qnet_returned -1.7208E-04 V0+Qnet*dt -1.8192E-05
+F5 drying JM    56 V0  2.0613E-06 Vdelta -3.5886E-07 Qout -1.5137E-04 dt  1.4000E-01 Qproportion  1.6934E-02 Qnet_returned -1.6609E-04 V0+Qnet*dt -2.1192E-05
+F5 drying JM    56 V0  5.0143E-06 Vdelta -3.7982E-06 Qout -1.5125E-04 dt  1.2000E-01 Qproportion  2.0927E-01 Qnet_returned -1.9303E-04 V0+Qnet*dt -1.8150E-05
+F5 drying JM    56 V0  5.3431E-06 Vdelta -4.9228E-06 Qout -1.5126E-04 dt  1.4000E-01 Qproportion  2.3246E-01 Qnet_returned -1.8943E-04 V0+Qnet*dt -2.1177E-05
+F5 drying JM    56 V0  3.7794E-06 Vdelta -5.0336E-06 Qout -1.5107E-04 dt  1.2000E-01 Qproportion  2.7766E-01 Qnet_returned -1.8257E-04 V0+Qnet*dt -1.8129E-05
+F5 drying JM    56 V0  2.8980E-06 Vdelta -7.3608E-06 Qout -1.5108E-04 dt  1.4000E-01 Qproportion  3.4802E-01 Qnet_returned -1.7178E-04 V0+Qnet*dt -2.1151E-05
+F5 drying JM    56 V0  8.8922E-07 Vdelta -1.0849E-06 Qout -1.5072E-04 dt  1.2000E-01 Qproportion  5.9983E-02 Qnet_returned -1.5813E-04 V0+Qnet*dt -1.8086E-05
+F5 drying JM    56 V0  2.0867E-06 Vdelta -8.1752E-06 Qout -1.5097E-04 dt  1.4000E-01 Qproportion  3.8680E-01 Qnet_returned -1.6587E-04 V0+Qnet*dt -2.1135E-05
+F5 drying JM    56 V0  1.1436E-06 Vdelta -7.2588E-07 Qout -1.5037E-04 dt  1.2000E-01 Qproportion  4.0228E-02 Qnet_returned -1.5990E-04 V0+Qnet*dt -1.8044E-05
+F5 drying JM    56 V0  9.8573E-07 Vdelta -9.2704E-06 Qout -1.5086E-04 dt  1.4000E-01 Qproportion  4.3893E-01 Qnet_returned -1.5790E-04 V0+Qnet*dt -2.1120E-05
+F5 drying JM    56 V0  6.5972E-07 Vdelta -1.0486E-06 Qout -1.4999E-04 dt  1.2000E-01 Qproportion  5.8260E-02 Qnet_returned -1.5549E-04 V0+Qnet*dt -1.7999E-05
+F5 drying JM    56 V0  5.5786E-07 Vdelta -8.1489E-06 Qout -1.5034E-04 dt  1.2000E-01 Qproportion  4.5168E-01 Qnet_returned -1.5499E-04 V0+Qnet*dt -1.8041E-05
+F5 drying JM    56 V0  5.0055E-07 Vdelta -1.0448E-06 Qout -1.4968E-04 dt  1.3000E-01 Qproportion  5.3696E-02 Qnet_returned -1.5353E-04 V0+Qnet*dt -1.9458E-05
+F5 drying JM    56 V0  8.5789E-07 Vdelta -7.8323E-06 Qout -1.5020E-04 dt  1.2000E-01 Qproportion  4.3455E-01 Qnet_returned -1.5735E-04 V0+Qnet*dt -1.8024E-05
+F5 drying JM    56 V0  1.3257E-06 Vdelta -1.0507E-06 Qout -1.4977E-04 dt  1.4000E-01 Qproportion  5.0111E-02 Qnet_returned -1.5924E-04 V0+Qnet*dt -2.0968E-05
+F5 drying JM    56 V0  2.7800E-06 Vdelta -5.8901E-06 Qout -1.5000E-04 dt  1.2000E-01 Qproportion  3.2722E-01 Qnet_returned -1.7317E-04 V0+Qnet*dt -1.8000E-05
+F5 drying JM    56 V0  9.8815E-07 Vdelta -4.8801E-07 Qout -1.4976E-04 dt  1.3000E-01 Qproportion  2.5067E-02 Qnet_returned -1.5736E-04 V0+Qnet*dt -1.9468E-05
+F5 drying JM    56 V0  3.5991E-06 Vdelta -5.0759E-06 Qout -1.4980E-04 dt  1.2000E-01 Qproportion  2.8238E-01 Qnet_returned -1.7979E-04 V0+Qnet*dt -1.7976E-05
+F5 drying JM    56 V0  2.6192E-06 Vdelta -6.5116E-06 Qout -1.4954E-04 dt  1.3000E-01 Qproportion  3.3495E-01 Qnet_returned -1.6969E-04 V0+Qnet*dt -1.9441E-05
+F5 drying JM    56 V0  8.6049E-07 Vdelta -7.7602E-06 Qout -1.4944E-04 dt  1.2000E-01 Qproportion  4.3274E-01 Qnet_returned -1.5661E-04 V0+Qnet*dt -1.7933E-05
+F5 drying JM    56 V0  1.4817E-06 Vdelta -4.4230E-07 Qout -1.4878E-04 dt  1.2000E-01 Qproportion  2.4775E-02 Qnet_returned -1.6112E-04 V0+Qnet*dt -1.7853E-05
+F5 drying JM    56 V0  2.8651E-07 Vdelta -1.5657E-06 Qout -1.4936E-04 dt  1.2000E-01 Qproportion  8.7356E-02 Qnet_returned -1.5175E-04 V0+Qnet*dt -1.7924E-05
+F5 drying JM    56 V0  1.4901E-06 Vdelta -8.5934E-06 Qout -1.4956E-04 dt  1.4000E-01 Qproportion  4.1042E-01 Qnet_returned -1.6020E-04 V0+Qnet*dt -2.0938E-05
+F5 drying JM    56 V0  4.9272E-07 Vdelta -1.2501E-06 Qout -1.4891E-04 dt  1.2000E-01 Qproportion  6.9959E-02 Qnet_returned -1.5301E-04 V0+Qnet*dt -1.7869E-05
+F5 drying JM    56 V0  2.3101E-06 Vdelta -6.2430E-06 Qout -1.4898E-04 dt  1.2000E-01 Qproportion  3.4921E-01 Qnet_returned -1.6823E-04 V0+Qnet*dt -1.7878E-05
+F5 drying JM    56 V0  1.5614E-06 Vdelta -8.7335E-08 Qout -1.4866E-04 dt  1.2000E-01 Qproportion  4.8958E-03 Qnet_returned -1.6167E-04 V0+Qnet*dt -1.7839E-05
+F5 drying JM    56 V0  4.7087E-06 Vdelta -3.8297E-06 Qout -1.4876E-04 dt  1.2000E-01 Qproportion  2.1453E-01 Qnet_returned -1.8800E-04 V0+Qnet*dt -1.7852E-05

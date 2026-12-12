@@ -1,0 +1,37 @@
+# FILLED_CIRCULAR start-up, 1.0 m pipe, plain probe build (no fix). Sediment depth vs outcome.
+## sediment 0.3 m
+no uniform-table error; ran all time steps (ends at the known HDF5 finalisation abort, output.f90 4760)
+## sediment 0.45 m
+no uniform-table error; ran all time steps (ends at the known HDF5 finalisation abort, output.f90 4760)
+## sediment 0.55 m
+ CODE ERROR in geometry processing for uniform table.
+ Uniform Table Index is            1
+ tolerance setting is    1.0000000000000000E-003
+ relative error is    1.7478349248064295E-002
+ crash point on image            1  at indexnumber...
+      698731
+## sediment 0.6 m
+ CODE ERROR in geometry processing for uniform table.
+ Uniform Table Index is            1
+ tolerance setting is    1.0000000000000000E-003
+ relative error is    1.7661583317844520E-002
+ crash point on image            1  at indexnumber...
+      698731
+## sediment 0.8 m
+ CODE ERROR in geometry processing for uniform table.
+ Uniform Table Index is            1
+ tolerance setting is    1.0000000000000000E-003
+ relative error is    1.8528379008116432E-002
+ crash point on image            1  at indexnumber...
+      698731
+
+# Same models with the sediment-perimeter fix (bottomHydRadius normalised by TotalPipeHydRadius = D/4) and the top-width fix. With the perimeter fix alone the 0.6 m and 0.8 m models also start: see finding14_filled_circular_topwidth_trace.txt
+## sediment 0.3 m
+ DIAG filled elem           1  FullHydRadius(link)  0.19712360350151187       TotalPipeHydRadius  0.25000000000000000       bottomHydRadius(fixed)  0.17090000212192535     
+ran all time steps (ends at the known HDF5 finalisation abort)
+## sediment 0.6 m
+ DIAG filled elem           1  FullHydRadius(link)  0.13131764781817762       TotalPipeHydRadius  0.25000000000000000       bottomHydRadius(fixed)  0.27750000357627869     
+ran all time steps (ends at the known HDF5 finalisation abort)
+## sediment 0.8 m
+ DIAG filled elem           1  FullHydRadius(link)   7.1900811345540619E-002  TotalPipeHydRadius  0.24999999999999997       bottomHydRadius(fixed)  0.30425000190734858     
+ran all time steps (ends at the known HDF5 finalisation abort)

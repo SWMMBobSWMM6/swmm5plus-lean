@@ -1,0 +1,21 @@
+ --- 1. Dynamic slot width, preissmann_slot.f90 605-607 ---
+ dSlotArea=  1.000E-06  SlotWidth=  3.424344E-02  g*Af/c^2=  3.424344E-02  isNaN= F
+ dSlotArea=  0.000E+00  SlotWidth=           NaN  g*Af/c^2=  3.424344E-02  isNaN= T
+ dSlotArea= -2.000E-05  SlotWidth=  1.369738E-01  g*Af/c^2=  1.369738E-01  isNaN= F
+ dSlotArea=  0.000E+00  SlotWidth=           NaN  g*Af/c^2=  1.369738E-01  isNaN= T
+ --- 2. CC interpolation weights, update.f90 552-604 ---
+ v=  0.50  w_uQ=  3.333333E+00  w_dQ=  2.000000E+00
+ v=  3.00  w_uQ=  1.000000E+08  w_dQ=  1.000000E+00
+ v=  2.00  w_uQ=  1.000000E+08  w_dQ=  1.250000E+00
+ v=   NaN  w_uQ=  1.000000E+08  w_dQ=  1.000000E+08
+ expected subcritical: (L/2)/(c-v)=  3.333333E+00  (L/2)/(c+v)=  2.000000E+00
+ --- 3. Dry-element block, update.f90 607-626 ---
+ after the where block, element 1 (dry): w_uH, w_dH =  1.0000E+08 -1.0000E+00
+ at the end,             element 1 (dry): w_uH, w_dH =  5.0000E+00  5.0000E+00
+ --- 4. Momentum solve, rk2_lowlevel.f90 461-463, friction only ---
+ dt*gamma=    0.10  M0=  1.00  implicit M=  9.0909E-01  explicit M=  9.0000E-01
+ dt*gamma=    3.00  M0=  1.00  implicit M=  2.5000E-01  explicit M= -2.0000E+00
+ dt*gamma=    3.00  M0= -1.00  implicit M= -2.5000E-01  explicit M=  2.0000E+00
+ dt*gamma= 1000.00  M0=  1.00  implicit M=  9.9900E-04  explicit M= -9.9900E+02
+ --- 5. gfortran MIN with a NaN, as at preissmann_slot.f90 747 ---
+  min(NaN, 15) =                       NaN    min(15, NaN) =                       NaN
