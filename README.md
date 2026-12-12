@@ -31,7 +31,7 @@ The running findings document is `docs/SWMM5plus-Lean-Findings.docx`. It is rebu
 
 SWMM5+ is about 88,000 lines of coarray Fortran. Most of that is not mathematics: input parsing, BIPquick partitioning across processors, packing masks, output and the EPA SWMM C interface. This project takes the kernel that every conduit element runs on every RK stage. Each kernel is a few Fortran lines, transcribed term for term into `Swmm5Plus/Defs.lean` with its file and line number. The theorems then hold for **every** rational input, not for a test set.
 
-Not modelled yet: culverts (they cannot run in this commit), the coarray synchronisation of shared faces, partitioning, the output writers, and floating-point rounding. Air entrapment and the initial conditions are covered only in the parts stage 9 lists.
+Not modelled yet: the coarray synchronisation of shared faces, partitioning, the output writers, and floating-point rounding. Culverts and pumps cannot run to the end in this commit; stage 10 checks their written parts. Air entrapment and the initial conditions are covered only in the parts stage 9 lists.
 
 ## What is proven
 
