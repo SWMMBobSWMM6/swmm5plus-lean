@@ -58,6 +58,13 @@
    "theorems": 193,
    "scope": "Storage units (storage_geometry.f90: functional, tabular and implied storage) and irregular channels (irregular_channel.f90, the transect lookups used every step).",
    "found": "Functional storage inverts its volume correctly for exponents 0 and 1 when the coefficient is positive; tabular storage uses EPA's trapezoid integral for volume but a linear inverse (a table-resolution difference, at most (A2 - A1)*dDepth/8). Two new findings, both seen in runs: a constant-area functional storage written with exponent 1 reports itself full (21), and irregular channels take the hydraulic radius from the top-width table and set the overfull top width to a depth (22)."
+  },
+  {
+   "n": 9,
+   "date": "2026-12-12",
+   "theorems": 200,
+   "scope": "Air entrapment (air_entrapment.f90: pocket pressure, vent flow, air density) and the initial conditions (initial head interpolation along links, the depth-volume consistency pass, irregular-section start-up, implied-storage plan area).",
+   "found": "No new code findings. The air-pocket pressure step moves the head the right way and is first-order consistent with the polytropic law; the vent flow switches to choked flow at the kappa = 1.4 ratio although the default exponent is 1.2 (an observation, under 0.4%). Initial heads stay between the end-node heads, and the depth-volume correction is exact in one step for constant width."
   }
  ],
  "proven": [
@@ -80,7 +87,8 @@
   "Junction derivative signs (stage 5): culverts never reach the junction solver (they stop the run). The roadway weir's coded law has increasing coefficient tables, so it rises with upstream head when wet. At the dry/wet switch, though, the stale flow of finding 11 makes its finite difference meaningless. That check is by reading the tables, not proved in Lean.",
   "Geometry (stage 6): for the rectangular, trapezoidal, triangular and parabolic channels, depth-from-volume undoes area-from-depth for every depth >= 0 (trapezoid and parabola through their square and 2/3-power roots), and the top width is the rate at which area grows: exactly for the straight-sided shapes, A(y2) - A(y1) = 1/2(T1 + T2)(y2 - y1), and between T(y1) and T(y2) for the parabola. Side lengths are y*sqrt(1+s^2). Above full the channel continues as vertical walls of width Bmax, with matching volume and perimeter. The rectangular-triangular shape's area and top width meet at the join, and the modified basket's arch chord equals its width at the join.",
   "Time step (stage 7): with CFL proportional to dt, tl_DT_standard never returns a step whose CFL exceeds CFL_hi, in any branch. With the default settings the decrease factor never binds (the step goes straight to the target CFL) and every increase is exactly x1.2. tl_roundoff_DT only rounds down and keeps more than 4/5 of any step above 0.1 s. Visiting every head BC in the head-inflow limiter can only shorten the step compared with the early exit.",
-  "Storage (stage 8): the functional-storage depth formulas for exponent 0 and for exponent 1 with a positive coefficient are exact inverses of the volume integral. For tabular storage the linear depth-volume chord lies above the trapezoid-integral volume by s*t*(dDepth - t)/2, at most (A2 - A1)*dDepth/8 per table interval."
+  "Storage (stage 8): the functional-storage depth formulas for exponent 0 and for exponent 1 with a positive coefficient are exact inverses of the volume integral. For tabular storage the linear depth-volume chord lies above the trapezoid-integral volume by s*t*(dDepth - t)/2, at most (A2 - A1)*dDepth/8 per table interval.",
+  "Air and initial conditions (stage 9): the air-pocket theta step raises the pocket head when it is compressed or gains air and lowers it (staying positive) when it expands, and differs from 1 + (dt/2)(beta - alpha) only at second order. Linearly interpolated initial heads lie between the two end-node heads. The initial depth-volume correction V <- V - (d(V) - d0)*T*L reaches d0 in one step for a constant-width section."
  ],
  "findings": [
   {
@@ -388,13 +396,18 @@
    "id": "O8",
    "title": "Storage details that are not findings",
    "text": "Tabular storage integrates the area table into volume with EPA's trapezoid rule, including the triangle from the origin to the first point, but recovers depth from volume by linear interpolation; within a table interval that chord lies above the true volume by at most (A2 - A1)*dDepth/8 (tabular_chord_gap_le). The functional curve built for other exponents has Junction.FunStorageN = 10 rows by default, so the same chord effect applies there. storage_plan_area_from_volume uses return where cycle is meant for implied and no-storage junctions, but every caller passes a pack of one storage type, so it cannot fire."
+  },
+  {
+   "id": "O9",
+   "title": "Air entrapment and initial-condition details that are not findings",
+   "text": "Air tracking is off by default. The vent flow switches to the choked formula at absHead >= 1.893*atmHead, the critical ratio for kappa = 1.4 (choke_ratio_kappa_14), but the default polytropic exponent is 1.2, whose ratio is 1.1^6 = 1.7716 (choke_ratio_kappa_12); between the two the subsonic formula is used, at most 0.31% below the choked flow, with a 0.31% step at 1.893. In airpocket_pressure_head, alpha and beta are declared default real (single precision), and both the pressure and the air-mass updates use dt/2 per Runge-Kutta stage with the crk-weighted forms commented out. bc_fetch_head passes an uninitialised new_head_time like finding 15, but interface_get_next_head_time only uses it in an error message, so it is harmless. IC_junction_plan_area treats RECT_ROUND and RECT_TRIANG (closed shapes) as open channels, taking their top width at LargeBranchDepth rather than their maximum breadth."
   }
  ],
  "limits": [
   "Exact rationals, not IEEE floating point. Lean defines x/0 = 0, so every theorem that divides carries a nonzero hypothesis, and the Fortran divisions by zero are checked with gfortran.",
   "SWMM5+ has been built and run with gfortran (single image), not with Intel ifx on several images. Findings 3, 4, 5, 10 to 19, 21 and 22 were seen in full runs of the SWMM5+ test models and small SI models through a probe build. Findings 1, 2, 6, 7 and 8 rest on the Lean proofs plus gfortran runs of the copied lines.",
   "Real powers (h^1.5, r^0.385) are treated as abstract monotone laws. The counterexamples avoid them by substitution or by raising both sides to a power.",
-  "Not yet modelled: air entrapment, initialisation, and the coarray image synchronisation of shared faces. Pumps and culverts cannot run in this commit."
+  "Not yet modelled: the coarray image synchronisation of shared faces, the partitioning code, and the output writers. Pumps and culverts cannot run in this commit. Air entrapment and the initial conditions were checked in the parts listed under stage 9, not line by line."
  ],
  "ai": "Claude (Anthropic, Opus 5.5) did this work at Bob Dickinson's request: it chose the kernels, wrote every Lean definition, theorem and proof, wrote and ran the gfortran probes, and drafted this document. The Lean kernel checks each proof. The readings of the Fortran and the severity ratings are Claude's judgment and can be wrong. Bob is responsible for what is published."
 }

@@ -193,3 +193,10 @@ open Swmm5Plus
 #print axioms irregular_hydradius_uses_width
 #print axioms irregular_example
 #print axioms irregular_topwidth_overfull_is_depth
+#print axioms air_head_rises_when_compressed
+#print axioms air_head_falls_when_expanding
+#print axioms air_head_first_order
+#print axioms choke_ratio_kappa_14
+#print axioms choke_ratio_kappa_12
+#print axioms initial_head_between
+#print axioms consistency_one_step_rectangular

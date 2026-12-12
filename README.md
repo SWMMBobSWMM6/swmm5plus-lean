@@ -1,8 +1,10 @@
 # Swmm5Plus — the SWMM5+ time-step kernels checked in Lean 4
 
-**One sentence:** 193 machine-checked theorems about the SWMM5+ time step, its cross-section geometry, storage units and irregular channels, its boundary conditions and its time-step control, from face interpolation through the junction solver, weirs, orifices, outlets, jumps and geometry to the engine's own whole-step mass balance. Most confirm that the numerics do what they claim. Twenty-two findings are code defects. Fifteen of them (3, 4, 5, 10–19, 21, 22) have been seen in full SWMM5+ runs, after building SWMM5+ with gfortran (`engine-run/`).
+**One sentence:** 200 machine-checked theorems about the SWMM5+ time step, its cross-section geometry, storage units and irregular channels, air pockets, initial conditions, its boundary conditions and its time-step control, from face interpolation through the junction solver, weirs, orifices, outlets, jumps and geometry to the engine's own whole-step mass balance. Most confirm that the numerics do what they claim. Twenty-two findings are code defects. Fifteen of them (3, 4, 5, 10–19, 21, 22) have been seen in full SWMM5+ runs, after building SWMM5+ with gfortran (`engine-run/`).
 
 The running findings document is `docs/SWMM5plus-Lean-Findings.docx`. It is rebuilt from `docs/findings.json` by `docs/build_findings_docx.js` after every stage.
+
+**Stage 9** covers air entrapment and the initial conditions, and found no new code defects. The air-pocket pressure step moves the head the right way and agrees with the polytropic law to first order; the vent flow chokes at the κ = 1.4 ratio although the default exponent is 1.2 (under 0.4%, observation O9). Initial heads stay between the end-node heads, and the depth–volume correction is exact in one step for constant width.
 
 **Stage 8** covers storage units and irregular channels. Functional storage inverts its volume exactly for exponents 0 and 1 when the coefficient is positive, and tabular storage integrates its area table as EPA does. Two new findings, both seen in runs: a constant-area functional storage written with exponent 1 divides 0 by 0 and reports itself full from the first step (21); and irregular channels look the hydraulic radius up in the top-width table, which makes it 2.8 times too large at an eighth of full depth, and set the overfull top width to a depth (22).
 
@@ -20,14 +22,14 @@ The running findings document is `docs/SWMM5plus-Lean-Findings.docx`. It is rebu
 
 - Engine source: [CIMM-ORG/SWMM5plus-1](https://github.com/CIMM-ORG/SWMM5plus-1), commit `afd44de` (2024-11-25, public-domain Beta)
 - Prover: Lean 4.24.0, core library only (no Mathlib), the same toolchain as `swmm5-xsect-lean`
-- Trust base: the Lean kernel. No `sorry`, no `native_decide`. `#print axioms` (in `check_axioms.lean`) shows only `propext`, `Classical.choice` and `Quot.sound` for all 193 theorems. Numeric facts are closed by `decide +kernel`.
+- Trust base: the Lean kernel. No `sorry`, no `native_decide`. `#print axioms` (in `check_axioms.lean`) shows only `propext`, `Classical.choice` and `Quot.sound` for all 200 theorems. Numeric facts are closed by `decide +kernel`.
 - Build: `lake build` (about 10 s)
 
 ## Scope: what "a Lean proof of SWMM5+" can mean
 
 SWMM5+ is about 88,000 lines of coarray Fortran. Most of that is not mathematics: input parsing, BIPquick partitioning across processors, packing masks, output and the EPA SWMM C interface. This project takes the kernel that every conduit element runs on every RK stage. Each kernel is a few Fortran lines, transcribed term for term into `Swmm5Plus/Defs.lean` with its file and line number. The theorems then hold for **every** rational input, not for a test set.
 
-Not modelled yet: culverts, air entrapment, initialisation, the irregular transect builder, air entrapment, coarray synchronisation of shared faces, and floating-point rounding.
+Not modelled yet: culverts, the coarray synchronisation, partitioning and output writers; air entrapment and initialisation only in the parts stage 9 lists, the irregular transect builder, air entrapment, coarray synchronisation of shared faces, and floating-point rounding.
 
 ## What is proven
 
@@ -50,6 +52,7 @@ Not modelled yet: culverts, air entrapment, initialisation, the irregular transe
 | `Geometry.lean` | 26 | Rectangular, trapezoidal, triangular and parabolic channels: depth from volume undoes area from depth for every depth ≥ 0 (the trapezoid's and parabola's roots passed in as `q ≥ 0` with `q² = x` or `q³ = x²`). Top width is the derivative of area: `A(y₂) − A(y₁) = ½(T₁ + T₂)(y₂ − y₁)` exactly for straight sides, and between `T(y₁)Δy` and `T(y₂)Δy` for the parabola. Side terms are true side lengths `y√(1+s²)`. Above full the channel continues as vertical walls with matching volume and perimeter. Rectangular-triangular and modified-basket joins match in area and top width. Findings 12, 13 and 14, and the perimeter branch gaps (observation O6). |
 | `TimeStep.lean` | 22 | `tl_DT_standard`: with CFL proportional to dt, no branch returns a step whose CFL exceeds `CFL_hi`; the conditions under which the decrease factor never binds and the increase factor always does, met by the defaults. `tl_roundoff_DT` rounds down and keeps more than 4/5 of any step above 0.1 s. Findings 15, 16, 18, 19 and the negative-inflow clamp. |
 | `Storage.lean` | 9 | Functional storage: the depth formulas for exponent 0 and exponent 1 (positive coefficient) invert the volume integral exactly; with a zero coefficient the exponent-1 root is 0/0. Tabular storage: the linear depth–volume chord lies above the trapezoid-integral volume by at most `(A₂ − A₁)·Δd/8`. Irregular channels: finding 22. |
+| `AirInit.lean` | 7 | Air-pocket θ-step: the head rises when the pocket is compressed and falls (staying positive) when it expands; first-order agreement with the polytropic law. The vent choking ratio 1.893 is κ = 1.4's, not κ = 1.2's 1.771561. Initial heads lie between the node heads; the depth–volume correction is exact in one step for constant width. |
 
 ## Findings
 
@@ -454,6 +457,10 @@ Negative inflow values are set to 0 by flowValue = abs(max(flowValue, 0)); the '
 
 Tabular storage integrates the area table into volume with EPA's trapezoid rule, including the triangle from the origin to the first point, but recovers depth from volume by linear interpolation; within a table interval that chord lies above the true volume by at most (A2 - A1)*dDepth/8 (tabular_chord_gap_le). The functional curve built for other exponents has Junction.FunStorageN = 10 rows by default, so the same chord effect applies there. storage_plan_area_from_volume uses return where cycle is meant for implied and no-storage junctions, but every caller passes a pack of one storage type, so it cannot fire.
 
+### Observation O9: air entrapment and initial-condition details that are not findings
+
+Air tracking is off by default. The vent flow switches to the choked formula at absHead >= 1.893*atmHead, the critical ratio for kappa = 1.4 (choke_ratio_kappa_14), but the default polytropic exponent is 1.2, whose ratio is 1.1^6 = 1.7716 (choke_ratio_kappa_12); between the two the subsonic formula is used, at most 0.31% below the choked flow, with a 0.31% step at 1.893. In airpocket_pressure_head, alpha and beta are declared default real (single precision), and both the pressure and the air-mass updates use dt/2 per Runge-Kutta stage with the crk-weighted forms commented out. bc_fetch_head passes an uninitialised new_head_time like finding 15, but interface_get_next_head_time only uses it in an error message, so it is harmless. IC_junction_plan_area treats RECT_ROUND and RECT_TRIANG (closed shapes) as open channels, taking their top width at LargeBranchDepth rather than their maximum breadth.
+
 ### Checked and fine
 
 - **A NaN velocity does not poison the weights.** `abs(NaN) > ε` is false, so the `elsewhere` fallback fires and both weights come out exactly `Maximum` (probe, element 4).
@@ -508,9 +515,10 @@ Swmm5Plus/Roadway.lean      finding 11, roadway weir
 Swmm5Plus/Geometry.lean     cross-section geometry, findings 12, 13, 14
 Swmm5Plus/TimeStep.lean     time-step control and boundary conditions, findings 15, 16, 18, 19
 Swmm5Plus/Storage.lean      storage units and irregular channels, findings 21, 22
+Swmm5Plus/AirInit.lean      air pockets and initial conditions, observation O9
 engine-run/                 gfortran build kit, probe build, traces from full runs
 docs/                       running findings .docx, its data (findings.json) and builder
-check_axioms.lean           #print axioms for all 193 theorems
+check_axioms.lean           #print axioms for all 200 theorems
 engine/probe.f90            stage 1 Fortran lines, compiled with gfortran
 engine/probe2.f90           stage 2: limiter and junction fix lines
 engine/probe3.f90           stage 3: weir crest, contracted weir, side orifice, side-flow flap gate, drying fix
@@ -522,4 +530,4 @@ engine/probe*_output.txt    their output (probe4_compiler_output.txt for the war
 
 ## AI use
 
-Claude (Anthropic, Opus 5.5) did this work at Bob Dickinson's request on 2026-12-09 to 2026-12-12, in eight stages, including building SWMM5+ with gfortran and the probe runs. Claude read the SWMM5+ source and chose the kernels. It wrote every Lean definition, theorem and proof, wrote and ran the gfortran probe, and drafted this README. Each proof is checked by the Lean kernel, which is the point of the exercise. The prose and the readings of the Fortran are Claude's and can be wrong in the usual ways. Bob is responsible for what is published.
+Claude (Anthropic, Opus 5.5) did this work at Bob Dickinson's request on 2026-12-09 to 2026-12-12, in nine stages, including building SWMM5+ with gfortran and the probe runs. Claude read the SWMM5+ source and chose the kernels. It wrote every Lean definition, theorem and proof, wrote and ran the gfortran probe, and drafted this README. Each proof is checked by the Lean kernel, which is the point of the exercise. The prose and the readings of the Fortran are Claude's and can be wrong in the usual ways. Bob is responsible for what is published.
