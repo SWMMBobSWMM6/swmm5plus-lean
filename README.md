@@ -1,8 +1,10 @@
 # Swmm5Plus — the SWMM5+ time-step kernels checked in Lean 4
 
-**One sentence:** 200 machine-checked theorems about the SWMM5+ time step, its cross-section geometry, storage units and irregular channels, air pockets, initial conditions, its boundary conditions and its time-step control, from face interpolation through the junction solver, weirs, orifices, outlets, jumps and geometry to the engine's own whole-step mass balance. Most confirm that the numerics do what they claim. Twenty-two findings are code defects. Fifteen of them (3, 4, 5, 10–19, 21, 22) have been seen in full SWMM5+ runs, after building SWMM5+ with gfortran (`engine-run/`).
+**One sentence:** 206 machine-checked theorems about the SWMM5+ time step, its cross-section geometry, storage units and irregular channels, culverts, pumps, air pockets, initial conditions, its boundary conditions and its time-step control, from face interpolation through the junction solver, weirs, orifices, outlets, jumps and geometry to the engine's own whole-step mass balance. Most confirm that the numerics do what they claim. Twenty-two findings are code defects. Fifteen of them (3, 4, 5, 10–19, 21, 22) have been seen in full SWMM5+ runs, after building SWMM5+ with gfortran (`engine-run/`).
 
 The running findings document is `docs/SWMM5plus-Lean-Findings.docx`. It is rebuilt from `docs/findings.json` by `docs/build_findings_docx.js` after every stage.
+
+**Stage 10** covers the written parts of culverts and pumps, which cannot run to the end in this commit (finding 9). No new defects: the inlet-control formulas invert the FHWA relations, the submergence head is the FHWA `Ku·Q/(A·√D) = 4` boundary, the transition blend is continuous, and the 57-row coefficient table matches EPA SWMM 5.1.13's `culvert.c` exactly (`engine-run/checks/check_culvert_table.py`).
 
 **Stage 9** covers air entrapment and the initial conditions, and found no new code defects. The air-pocket pressure step moves the head the right way and agrees with the polytropic law to first order; the vent flow chokes at the κ = 1.4 ratio although the default exponent is 1.2 (under 0.4%, observation O9). Initial heads stay between the end-node heads, and the depth–volume correction is exact in one step for constant width.
 
@@ -22,7 +24,7 @@ The running findings document is `docs/SWMM5plus-Lean-Findings.docx`. It is rebu
 
 - Engine source: [CIMM-ORG/SWMM5plus-1](https://github.com/CIMM-ORG/SWMM5plus-1), commit `afd44de` (2024-11-25, public-domain Beta)
 - Prover: Lean 4.24.0, core library only (no Mathlib), the same toolchain as `swmm5-xsect-lean`
-- Trust base: the Lean kernel. No `sorry`, no `native_decide`. `#print axioms` (in `check_axioms.lean`) shows only `propext`, `Classical.choice` and `Quot.sound` for all 200 theorems. Numeric facts are closed by `decide +kernel`.
+- Trust base: the Lean kernel. No `sorry`, no `native_decide`. `#print axioms` (in `check_axioms.lean`) shows only `propext`, `Classical.choice` and `Quot.sound` for all 206 theorems. Numeric facts are closed by `decide +kernel`.
 - Build: `lake build` (about 10 s)
 
 ## Scope: what "a Lean proof of SWMM5+" can mean
@@ -53,6 +55,7 @@ Not modelled yet: culverts (they cannot run in this commit), the coarray synchro
 | `TimeStep.lean` | 22 | `tl_DT_standard`: with CFL proportional to dt, no branch returns a step whose CFL exceeds `CFL_hi`; the conditions under which the decrease factor never binds and the increase factor always does, met by the defaults. `tl_roundoff_DT` rounds down and keeps more than 4/5 of any step above 0.1 s. Findings 15, 16, 18, 19 and the negative-inflow clamp. |
 | `Storage.lean` | 9 | Functional storage: the depth formulas for exponent 0 and exponent 1 (positive coefficient) invert the volume integral exactly; with a zero coefficient the exponent-1 root is 0/0. Tabular storage: the linear depth–volume chord lies above the trapezoid-integral volume by at most `(A₂ − A₁)·Δd/8`. Irregular channels: finding 22. |
 | `AirInit.lean` | 7 | Air-pocket θ-step: the head rises when the pocket is compressed and falls (staying positive) when it expands; first-order agreement with the polytropic law. The vent choking ratio 1.893 is κ = 1.4's, not κ = 1.2's 1.771561. Initial heads lie between the node heads; the depth–volume correction is exact in one step for constant width. |
+| `Culvert.lean` | 6 | Culvert inlet control: submerged and form-2 flows invert the FHWA relations; the submergence head is the `Ku·Q/(A·√D) = 4` boundary; the transition blend meets both ends and stays between them. Pump ramp-up keeps flow between 0 and the curve value. |
 
 ## Findings
 
@@ -516,9 +519,10 @@ Swmm5Plus/Geometry.lean     cross-section geometry, findings 12, 13, 14
 Swmm5Plus/TimeStep.lean     time-step control and boundary conditions, findings 15, 16, 18, 19
 Swmm5Plus/Storage.lean      storage units and irregular channels, findings 21, 22
 Swmm5Plus/AirInit.lean      air pockets and initial conditions, observation O9
+Swmm5Plus/Culvert.lean      culvert inlet control and pump ramp-up
 engine-run/                 gfortran build kit, probe build, traces from full runs
 docs/                       running findings .docx, its data (findings.json) and builder
-check_axioms.lean           #print axioms for all 200 theorems
+check_axioms.lean           #print axioms for all 206 theorems
 engine/probe.f90            stage 1 Fortran lines, compiled with gfortran
 engine/probe2.f90           stage 2: limiter and junction fix lines
 engine/probe3.f90           stage 3: weir crest, contracted weir, side orifice, side-flow flap gate, drying fix
@@ -530,4 +534,4 @@ engine/probe*_output.txt    their output (probe4_compiler_output.txt for the war
 
 ## AI use
 
-Claude (Anthropic, Opus 5.5) did this work at Bob Dickinson's request on 2026-12-09 to 2026-12-12, in nine stages, including building SWMM5+ with gfortran and the probe runs. Claude read the SWMM5+ source and chose the kernels. It wrote every Lean definition, theorem and proof, wrote and ran the gfortran probe, and drafted this README. Each proof is checked by the Lean kernel, which is the point of the exercise. The prose and the readings of the Fortran are Claude's and can be wrong in the usual ways. Bob is responsible for what is published.
+Claude (Anthropic, Opus 5.5) did this work at Bob Dickinson's request on 2026-12-09 to 2026-12-12, in ten stages, including building SWMM5+ with gfortran and the probe runs. Claude read the SWMM5+ source and chose the kernels. It wrote every Lean definition, theorem and proof, wrote and ran the gfortran probe, and drafted this README. Each proof is checked by the Lean kernel, which is the point of the exercise. The prose and the readings of the Fortran are Claude's and can be wrong in the usual ways. Bob is responsible for what is published.

@@ -200,3 +200,9 @@ open Swmm5Plus
 #print axioms choke_ratio_kappa_12
 #print axioms initial_head_between
 #print axioms consistency_one_step_rectangular
+#print axioms culvert_submerged_inverse
+#print axioms culvert_submergence_threshold
+#print axioms culvert_form2_inverse
+#print axioms culvert_transition_ends
+#print axioms culvert_transition_between
+#print axioms pump_rampup_le

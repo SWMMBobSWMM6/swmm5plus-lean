@@ -65,6 +65,13 @@
    "theorems": 200,
    "scope": "Air entrapment (air_entrapment.f90: pocket pressure, vent flow, air density) and the initial conditions (initial head interpolation along links, the depth-volume consistency pass, irregular-section start-up, implied-storage plan area).",
    "found": "No new code findings. The air-pocket pressure step moves the head the right way and is first-order consistent with the polytropic law; the vent flow switches to choked flow at the kappa = 1.4 ratio although the default exponent is 1.2 (an observation, under 0.4%). Initial heads stay between the end-node heads, and the depth-volume correction is exact in one step for constant width."
+  },
+  {
+   "n": 10,
+   "date": "2026-12-12",
+   "theorems": 206,
+   "scope": "Culvert inlet control (culvert_elements.f90) and pump switching (pump_elements.f90): the parts that are written, since neither element can run to the end in this commit (finding 9).",
+   "found": "No new findings. The submerged and form-2 inlet-control formulas invert the FHWA relations, the submergence head 16c + Y + s*S is the FHWA Ku*Q/(A*sqrt(D)) = 4 boundary, the transition blend meets both ends and stays between them, and the 57-row coefficient table matches EPA SWMM 5.1.13's culvert.c exactly. The pump ramp-up never raises flow above the curve value."
   }
  ],
  "proven": [
@@ -88,7 +95,8 @@
   "Geometry (stage 6): for the rectangular, trapezoidal, triangular and parabolic channels, depth-from-volume undoes area-from-depth for every depth >= 0 (trapezoid and parabola through their square and 2/3-power roots), and the top width is the rate at which area grows: exactly for the straight-sided shapes, A(y2) - A(y1) = 1/2(T1 + T2)(y2 - y1), and between T(y1) and T(y2) for the parabola. Side lengths are y*sqrt(1+s^2). Above full the channel continues as vertical walls of width Bmax, with matching volume and perimeter. The rectangular-triangular shape's area and top width meet at the join, and the modified basket's arch chord equals its width at the join.",
   "Time step (stage 7): with CFL proportional to dt, tl_DT_standard never returns a step whose CFL exceeds CFL_hi, in any branch. With the default settings the decrease factor never binds (the step goes straight to the target CFL) and every increase is exactly x1.2. tl_roundoff_DT only rounds down and keeps more than 4/5 of any step above 0.1 s. Visiting every head BC in the head-inflow limiter can only shorten the step compared with the early exit.",
   "Storage (stage 8): the functional-storage depth formulas for exponent 0 and for exponent 1 with a positive coefficient are exact inverses of the volume integral. For tabular storage the linear depth-volume chord lies above the trapezoid-integral volume by s*t*(dDepth - t)/2, at most (A2 - A1)*dDepth/8 per table interval.",
-  "Air and initial conditions (stage 9): the air-pocket theta step raises the pocket head when it is compressed or gains air and lowers it (staying positive) when it expands, and differs from 1 + (dt/2)(beta - alpha) only at second order. Linearly interpolated initial heads lie between the two end-node heads. The initial depth-volume correction V <- V - (d(V) - d0)*T*L reaches d0 in one step for a constant-width section."
+  "Air and initial conditions (stage 9): the air-pocket theta step raises the pocket head when it is compressed or gains air and lowers it (staying positive) when it expands, and differs from 1 + (dt/2)(beta - alpha) only at second order. Linearly interpolated initial heads lie between the two end-node heads. The initial depth-volume correction V <- V - (d(V) - d0)*T*L reaches d0 in one step for a constant-width section.",
+  "Culverts and pumps (stage 10): the submerged and unsubmerged-form-2 inlet-control flows invert the FHWA relations; the submergence head H1s = D*(16c + Y + s*S) is where the submerged form gives Ku*Q/(A*sqrt(D)) = 4; the transition blend equals the unsubmerged flow at H1u and the submerged flow at H1s and lies between them. The pump ramp-up factor keeps flow between 0 and the curve value. A script (engine-run/checks/check_culvert_table.py) confirms the 57-row culvert coefficient table matches EPA SWMM 5.1.13."
  ],
  "findings": [
   {
@@ -407,7 +415,7 @@
   "Exact rationals, not IEEE floating point. Lean defines x/0 = 0, so every theorem that divides carries a nonzero hypothesis, and the Fortran divisions by zero are checked with gfortran.",
   "SWMM5+ has been built and run with gfortran (single image), not with Intel ifx on several images. Findings 3, 4, 5, 10 to 19, 21 and 22 were seen in full runs of the SWMM5+ test models and small SI models through a probe build. Findings 1, 2, 6, 7 and 8 rest on the Lean proofs plus gfortran runs of the copied lines.",
   "Real powers (h^1.5, r^0.385) are treated as abstract monotone laws. The counterexamples avoid them by substitution or by raising both sides to a power.",
-  "Not yet modelled: the coarray image synchronisation of shared faces, the partitioning code, and the output writers. Pumps and culverts cannot run in this commit. Air entrapment and the initial conditions were checked in the parts listed under stage 9, not line by line."
+  "Not yet modelled: the coarray image synchronisation of shared faces, the partitioning code, and the output writers. Pumps and culverts cannot run to the end in this commit (finding 9); their written parts are checked in stage 10. Air entrapment and the initial conditions were checked in the parts listed under stage 9, not line by line."
  ],
  "ai": "Claude (Anthropic, Opus 5.5) did this work at Bob Dickinson's request: it chose the kernels, wrote every Lean definition, theorem and proof, wrote and ran the gfortran probes, and drafted this document. The Lean kernel checks each proof. The readings of the Fortran and the severity ratings are Claude's judgment and can be wrong. Bob is responsible for what is published."
 }
