@@ -3,8 +3,8 @@
 module probe_trace
     implicit none
     integer, parameter :: NMAX = 60
-    integer, save :: n17 = 0, nskip16 = 0, n15 = 0, n16 = 0, n14 = 0, e14 = -1, n13 = 0, n3 = 0, n4 = 0, n5 = 0, n12 = 0, n12b = 0, unitp = 0, ndry = 0
-    real(8), save :: nextt17 = 0.d0, maxkept = 0.d0, lastd13 = -1.d0, lastd14 = -1.d0
+    integer, save :: n19 = 0, n20 = 0, n18 = 0, n17 = 0, nskip16 = 0, n15 = 0, n16 = 0, n14 = 0, e14 = -1, n13 = 0, n3 = 0, n4 = 0, n5 = 0, n12 = 0, n12b = 0, unitp = 0, ndry = 0
+    real(8), save :: lastd19 = -1.d0, lastv18 = -1.d0, nextt17 = 0.d0, maxkept = 0.d0, lastd13 = -1.d0, lastd14 = -1.d0
     logical, save :: isopen = .false.
 contains
     subroutine probe_open()
@@ -122,6 +122,40 @@ contains
         if (tnow < nextt17) return
         nextt17 = nextt17 + 900.d0; n17 = n17 + 1
         write(unitp,'(A,F10.1,A,ES12.4)') 'F17 flow BC 1 at t =', tnow, ' s, value', q
+        flush(unitp)
+    end subroutine
+    subroutine probe18(eIdx, volume, depth, fulldepth, aconst, acoeff, aexpon)
+        integer, intent(in) :: eIdx
+        real(8), intent(in) :: volume, depth, fulldepth, aconst, acoeff, aexpon
+        real(8) :: dtrue
+        call probe_open(); if (n18 >= NMAX) return
+        if (abs(volume - lastv18) <= 0.25d0 * max(lastv18, 1.d-3)) return
+        lastv18 = volume; n18 = n18 + 1
+        dtrue = -1.d0
+        if (aexpon == 1.d0 .and. acoeff == 0.d0 .and. aconst > 0.d0) dtrue = volume / aconst
+        write(unitp,'(A,I5,6(A,ES12.4))') 'F18 functional storage elem', eIdx, ' volume', volume, ' depth_code', depth, &
+            ' fulldepth', fulldepth, ' A=', acoeff, ' B=', aexpon, ' depth_from_V/C', dtrue
+        flush(unitp)
+    end subroutine
+    subroutine probe19(eIdx, depth, fulldepth, rcode, rtable, wnorm)
+        integer, intent(in) :: eIdx
+        real(8), intent(in) :: depth, fulldepth, rcode, rtable, wnorm
+        call probe_open(); if (n19 >= NMAX) return
+        if (eIdx /= 1) return
+        if (abs(depth - lastd19) <= 0.25d0 * max(lastd19, 1.d-4)) return
+        lastd19 = depth; n19 = n19 + 1
+        write(unitp,'(A,I5,5(A,ES12.4))') 'F19 irregular elem', eIdx, ' depth', depth, ' fulldepth', fulldepth, &
+            ' hydradius_code', rcode, ' hydradius_from_R_table', rtable, ' T/Tmax', wnorm
+        flush(unitp)
+    end subroutine
+    subroutine probe20(eIdx, depth, fulldepth, topwidth, breadthmax)
+        integer, intent(in) :: eIdx
+        real(8), intent(in) :: depth, fulldepth, topwidth, breadthmax
+        call probe_open(); if (n20 >= NMAX) return
+        n20 = n20 + 1
+        if (mod(n20, 1) /= 0) return
+        write(unitp,'(A,I5,4(A,ES12.4))') 'F20 irregular overfull elem', eIdx, ' depth', depth, ' fulldepth', fulldepth, &
+            ' topwidth_code', topwidth, ' BreadthMax', breadthmax
         flush(unitp)
     end subroutine
 end module probe_trace

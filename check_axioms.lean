@@ -184,3 +184,12 @@ open Swmm5Plus
 #print axioms dwf_weekend_double
 #print axioms dwf_weekday_agree
 #print axioms refetch_negative_interval
+#print axioms func_exp0_roundtrip
+#print axioms func_quadratic_roundtrip
+#print axioms func_quadratic_zero_coeff
+#print axioms func_zero_coeff_true_depth
+#print axioms tabular_chord_gap
+#print axioms tabular_chord_gap_le
+#print axioms irregular_hydradius_uses_width
+#print axioms irregular_example
+#print axioms irregular_topwidth_overfull_is_depth

@@ -58,3 +58,8 @@ Only Intel-extension syntax is rewritten; no numerical statement changes.
 | `timeloop/timeloop.f90` | 1 | `use probe_trace` added for `irange` |
 | `timeloop/timeloop.f90` | 1 | PROBE: trace head BCs with inflow that the head-inflow dt limiter skips after an early exit |
 | `timeloop/boundary_conditions.f90` | 1 | PROBE: trace flow BC 1 every 15 minutes of model time |
+| `geometry/storage_geometry.f90` | 1 | `use probe_trace` added for `irange` |
+| `geometry/storage_geometry.f90` | 1 | PROBE: trace functional storage depth from volume |
+| `geometry/irregular_channel.f90` | 1 | `use probe_trace` added for `irange` |
+| `geometry/irregular_channel.f90` | 1 | PROBE: trace irregular hydraulic radius next to the hydraulic-radius table value |
+| `geometry/irregular_channel.f90` | 1 | PROBE: trace irregular top width for overfull elements |

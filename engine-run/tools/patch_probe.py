@@ -33,3 +33,14 @@ sub("timeloop/timeloop.f90", r"(\n(\s*)do ii=1, N_headBCnode\n(\s*)!% --- face i
     "PROBE: trace head BCs with inflow that the head-inflow dt limiter skips after an early exit")
 sub("timeloop/boundary_conditions.f90", r"(\n(\s*)flowValue\(ii\) = abs\(max\(flowValue\(ii\),zeroR\)\)\n)",
     r"\1\2if (ii == 1) call probe17(tnow, flowValue(ii))\n", "PROBE: trace flow BC 1 every 15 minutes of model time")
+add_use("geometry/storage_geometry.f90", "probe_trace")
+sub("geometry/storage_geometry.f90", r"(\n(\s*)depth = min\(depth,fulldepth\)\n\n(\s*)end do\n\n(\s*)end subroutine storage_functional_depth_from_volume)",
+    r"\n\2depth = min(depth,fulldepth)\n\2call probe18(thisP(ii), volume, depth, fulldepth, aConst, aCoeff, aExpon)\n\n\3end do\n\n\4end subroutine storage_functional_depth_from_volume",
+    "PROBE: trace functional storage depth from volume")
+add_use("geometry/irregular_channel.f90", "probe_trace")
+sub("geometry/irregular_channel.f90", r"(\n(\s*)!% --- limit small hydradius by zero value\n)",
+    r"\n\2block\n\2    integer :: kk\n\2    do kk = 1, size(thisP)\n\2        call probe19(thisP(kk), depth(thisP(kk)), fulldepth(thisP(kk)), hydradius(thisP(kk)), irregular_geometry_from_depth_singular(thisP(kk), tt_hydradius, depth(thisP(kk)), transectR(tidx(thisP(kk)),tr_hydRadiusFull), 0.d0), irregular_geometry_from_depth_singular(thisP(kk), tt_width, depth(thisP(kk)), oneR, 0.d0))\n\2    end do\n\2end block\1",
+    "PROBE: trace irregular hydraulic radius next to the hydraulic-radius table value", count=1)
+sub("geometry/irregular_channel.f90", r"(\n(\s*)topwidth\(thisP\) = llgeo_openchannel_depth_above_full_pure\(thisP\)\n(\s*)endwhere\n)",
+    r"\1\2block\n\2    integer :: kk\n\2    do kk = 1, size(thisP)\n\2        if (volume(thisP(kk)) >= fullvolume(thisP(kk))) call probe20(thisP(kk), depth(thisP(kk)), fulldepth(thisP(kk)), topwidth(thisP(kk)), elemR(thisP(kk),er_BreadthMax))\n\2    end do\n\2end block\n",
+    "PROBE: trace irregular top width for overfull elements")

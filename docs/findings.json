@@ -1,7 +1,7 @@
 {
  "title": "SWMM5+ in Lean 4: Running Findings",
  "subtitle": "CIMM-ORG/SWMM5plus-1, commit afd44de (2024-11-25). Lean 4.24.0, core library only.",
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "stages": [
   {
    "n": 1,
@@ -51,6 +51,13 @@
    "theorems": 184,
    "scope": "Boundary conditions (boundary_conditions.f90 and the api.c flow-BC routine) and the time-step control in timeloop.f90 (tl_DT_standard, the dt limiters, tl_roundoff_DT). Runs: two stage-series outfalls with backflow, an hourly dry-weather pattern, a re-fetched inflow table, and builds with -fcheck=bounds and -finit-real=snan.",
    "found": "The CFL controller never sets a step whose CFL (at fixed velocities) exceeds CFL_hi, and rounding only shortens the step. New findings 15 to 20, all but 20 seen in gfortran runs: a re-fetched inflow table with a pattern crashes the run (15), head BCs read the flow table (16), the BC-inflow dt limiter mixes array shapes (17), the head-inflow limiter exits early (18), dry-weather patterns (19), and settings keys (20)."
+  },
+  {
+   "n": 8,
+   "date": "2026-12-12",
+   "theorems": 193,
+   "scope": "Storage units (storage_geometry.f90: functional, tabular and implied storage) and irregular channels (irregular_channel.f90, the transect lookups used every step).",
+   "found": "Functional storage inverts its volume correctly for exponents 0 and 1 when the coefficient is positive; tabular storage uses EPA's trapezoid integral for volume but a linear inverse (a table-resolution difference, at most (A2 - A1)*dDepth/8). Two new findings, both seen in runs: a constant-area functional storage written with exponent 1 reports itself full (21), and irregular channels take the hydraulic radius from the top-width table and set the overfull top width to a depth (22)."
   }
  ],
  "proven": [
@@ -72,7 +79,8 @@
   "Table lookup is monotone within a cell wherever the table is non-decreasing (linear part).",
   "Junction derivative signs (stage 5): culverts never reach the junction solver (they stop the run). The roadway weir's coded law has increasing coefficient tables, so it rises with upstream head when wet. At the dry/wet switch, though, the stale flow of finding 11 makes its finite difference meaningless. That check is by reading the tables, not proved in Lean.",
   "Geometry (stage 6): for the rectangular, trapezoidal, triangular and parabolic channels, depth-from-volume undoes area-from-depth for every depth >= 0 (trapezoid and parabola through their square and 2/3-power roots), and the top width is the rate at which area grows: exactly for the straight-sided shapes, A(y2) - A(y1) = 1/2(T1 + T2)(y2 - y1), and between T(y1) and T(y2) for the parabola. Side lengths are y*sqrt(1+s^2). Above full the channel continues as vertical walls of width Bmax, with matching volume and perimeter. The rectangular-triangular shape's area and top width meet at the join, and the modified basket's arch chord equals its width at the join.",
-  "Time step (stage 7): with CFL proportional to dt, tl_DT_standard never returns a step whose CFL exceeds CFL_hi, in any branch. With the default settings the decrease factor never binds (the step goes straight to the target CFL) and every increase is exactly x1.2. tl_roundoff_DT only rounds down and keeps more than 4/5 of any step above 0.1 s. Visiting every head BC in the head-inflow limiter can only shorten the step compared with the early exit."
+  "Time step (stage 7): with CFL proportional to dt, tl_DT_standard never returns a step whose CFL exceeds CFL_hi, in any branch. With the default settings the decrease factor never binds (the step goes straight to the target CFL) and every increase is exactly x1.2. tl_roundoff_DT only rounds down and keeps more than 4/5 of any step above 0.1 s. Visiting every head BC in the head-inflow limiter can only shorten the step compared with the early exit.",
+  "Storage (stage 8): the functional-storage depth formulas for exponent 0 and for exponent 1 with a positive coefficient are exact inverses of the volume integral. For tabular storage the linear depth-volume chord lies above the trapezoid-integral volume by s*t*(dDepth - t)/2, at most (A2 - A1)*dDepth/8 per table interval."
  ],
  "findings": [
   {
@@ -314,6 +322,30 @@
    "engine": "Not run. Read from the code: the reader looks for VariableDT.CFL_hi and VariableDT.CFL_lo, the template writes CFL_hi_max and CFL_lo_max, and with JSON_CheckAllInputYN on the run would stop on the missing keys.",
    "impact": "A user who sets CFL_inflow_max changes the lower CFL band instead, and cannot change CFL_inflow_max at all. The template's CFL_hi_max and CFL_lo_max have no effect. The shipped values happen to equal the defaults (0.4), so nothing changes until someone edits them.",
    "fix": "Store CFL_inflow_max into CFL_inflow_max, and make the key names match."
+  },
+  {
+   "id": "21",
+   "stage": 8,
+   "severity": "Medium",
+   "title": "Functional storage with a zero coefficient and exponent 1 reports itself full",
+   "where": "geometry/storage_geometry.f90 67-80 (storage_functional_depth_from_volume)",
+   "code": "if (aExpon == oneR) then\n    !% --- for aExpon = 1 we have a quadratic relationship\n    aa =  aCoeff/(aExpon + oneR)\n    bb => aConst\n    vv => volume\n    ...\n    depth = (- bb + sqrt(bb**2 + fourR * aa * vv) ) / (twoR * aa)\n...\n!% --- limit depth to the full depth of the element\ndepth = min(depth,fulldepth)",
+   "lean": "Storage.lean. func_quadratic_roundtrip: with a positive coefficient the root is the exact inverse of V = C*d + (a/2)*d^2. func_quadratic_zero_coeff: with aCoeff = 0 the numerator -C + sqrt(C^2) and the denominator 2*(0/2) are both zero. func_zero_coeff_true_depth: the depth should be V/C.",
+   "engine": "FULL RUN of func_storage.inp (storage S1, FUNCTIONAL 0 1 100, i.e. a constant 100 m2 plan area): S1's depth is 3.000 m (its full depth) at every traced step while it holds 0.0099 to 0.18 m3, which is 0.1 to 1.8 mm of water. The same area written FUNCTIONAL 0 0 100 (func_storage_exp0.inp) gives depths of 0.099 to 0.41 mm, as it should. The 0/0 is NaN, and gfortran's min(NaN, fulldepth) returns fulldepth.",
+   "impact": "A storage unit described as constant area with exponent 1 sits at full depth from the first step, so its head drives water out of it and the network around it is wrong. EPA's node.c treats aCoeff <= 0 as constant area.",
+   "fix": "Treat aCoeff == 0 like aExpon == 0 (depth = volume / aConst) before the quadratic branch."
+  },
+  {
+   "id": "22",
+   "stage": 8,
+   "severity": "High",
+   "title": "Irregular channels take the hydraulic radius from the top-width table, and above full set the top width to a depth",
+   "where": "geometry/irregular_channel.f90 151-226 (irregular_perimeter_and_hydradius_from_depth) and 90-146 (irregular_topwidth_from_depth)",
+   "code": "thisTable      => transectTableDepthR(:,:,tt_width)\n...\n!% --- lookup the hydraulic radius\ncall xsect_table_lookup_array (hydradius, normInput, thisTable, thisP)\n!% --- convert to physical hydraulic radius\nhydradius(thisP) = hydradius(thisP) * transectR(tidx(thisP),tr_hydRadiusFull)\n...\n! irregular_topwidth_from_depth, AllowChannelOverflowTF = .false. (the default)\nwhere  (volume(thisP) >= fullvolume(thisP))\n    !% --- volume above max level is rectangular at max breadth\n    topwidth(thisP) = llgeo_openchannel_depth_above_full_pure(thisP)\nendwhere",
+   "lean": "Storage.lean. irregular_hydradius_uses_width: at zero depth the coded hydraulic radius is (b/Tmax)*R_full > 0 where the hydraulic-radius table gives 0. irregular_example: the engine's values at 0.124 m give a coded radius 2.8 times the table's. irregular_topwidth_overfull_is_depth: the overfull top width is Dfull + excess/(L*Bmax), a depth.",
+   "engine": "FULL RUNS of irregular_inbank.inp and irregular_overfull.inp (transect T1: 4 m bottom, 10 m top, 1 m deep). The coded hydraulic radius is 0.278 m at 0.1 mm depth (table value 0.0001 m), 0.320 m against 0.113 m at 0.12 m depth, 0.465 m against 0.370 m at 0.48 m and 0.652 m against 0.643 m at 0.94 m. Overfull, the top width is 1.0007 to 1.018 m against a 10 m BreadthMax. Initialisation (initial_condition.f90 1610) uses tt_hydradius correctly, so only the time loop is affected.",
+   "impact": "Every irregular channel runs with a hydraulic radius that is too large below full (2.8x at an eighth of full depth, so about twice the Manning conveyance), worst at shallow depth. Above full its top width is about one-tenth of the true value in this case, which overstates the hydraulic depth and wave speed.",
+   "fix": "Point thisTable at transectTableDepthR(:,:,tt_hydradius) for the hydraulic radius, and use llgeo_openchannel_topwidth_above_full_pure for the overfull top width."
   }
  ],
  "observations": [
@@ -351,13 +383,18 @@
    "id": "O7",
    "title": "Boundary-condition and time-step details that are not findings",
    "text": "Negative inflow values are set to 0 by flowValue = abs(max(flowValue, 0)); the 'ILLEGAL NEGATIVE INFLOW' check after it can never fire (negative_check_dead), and EPA SWMM accepts negative inflows. Pattern values are interpolated linearly between the times the BC table stores, so an hourly dry-weather pattern becomes a ramp where EPA holds each hour's value; daily volumes agree, timing shifts by up to half an hour. tl_roundoff_DT's comments say two and three decimal places where the code keeps one and two (roundDT_one_decimal), and 5.99 s becomes 5 s. tl_DT_standard leaves minCFL unset when Limiter.Dt.UseLimitMaxYN is false (the default is true). The fail-on-minimum check uses newDT <= Minimum, so any step the minimum limiter sets ends the run when FailOnMinYN is on (the default)."
+  },
+  {
+   "id": "O8",
+   "title": "Storage details that are not findings",
+   "text": "Tabular storage integrates the area table into volume with EPA's trapezoid rule, including the triangle from the origin to the first point, but recovers depth from volume by linear interpolation; within a table interval that chord lies above the true volume by at most (A2 - A1)*dDepth/8 (tabular_chord_gap_le). The functional curve built for other exponents has Junction.FunStorageN = 10 rows by default, so the same chord effect applies there. storage_plan_area_from_volume uses return where cycle is meant for implied and no-storage junctions, but every caller passes a pack of one storage type, so it cannot fire."
   }
  ],
  "limits": [
   "Exact rationals, not IEEE floating point. Lean defines x/0 = 0, so every theorem that divides carries a nonzero hypothesis, and the Fortran divisions by zero are checked with gfortran.",
-  "SWMM5+ has been built and run with gfortran (single image), not with Intel ifx on several images. Findings 3, 4, 5, 10 to 19 were seen in full runs of the SWMM5+ test models and small SI models through a probe build. Findings 1, 2, 6, 7 and 8 rest on the Lean proofs plus gfortran runs of the copied lines.",
+  "SWMM5+ has been built and run with gfortran (single image), not with Intel ifx on several images. Findings 3, 4, 5, 10 to 19, 21 and 22 were seen in full runs of the SWMM5+ test models and small SI models through a probe build. Findings 1, 2, 6, 7 and 8 rest on the Lean proofs plus gfortran runs of the copied lines.",
   "Real powers (h^1.5, r^0.385) are treated as abstract monotone laws. The counterexamples avoid them by substitution or by raising both sides to a power.",
-  "Not yet modelled: storage-unit geometry, the irregular transect builder, air entrapment, initialisation, and the coarray image synchronisation of shared faces. Pumps and culverts cannot run in this commit."
+  "Not yet modelled: air entrapment, initialisation, and the coarray image synchronisation of shared faces. Pumps and culverts cannot run in this commit."
  ],
  "ai": "Claude (Anthropic, Opus 5.5) did this work at Bob Dickinson's request: it chose the kernels, wrote every Lean definition, theorem and proof, wrote and ran the gfortran probes, and drafted this document. The Lean kernel checks each proof. The readings of the Fortran and the severity ratings are Claude's judgment and can be wrong. Bob is responsible for what is published."
 }

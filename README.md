@@ -1,8 +1,10 @@
 # Swmm5Plus — the SWMM5+ time-step kernels checked in Lean 4
 
-**One sentence:** 184 machine-checked theorems about the SWMM5+ time step, its cross-section geometry, its boundary conditions and its time-step control, from face interpolation through the junction solver, weirs, orifices, outlets, jumps and geometry to the engine's own whole-step mass balance. Most confirm that the numerics do what they claim. Twenty findings are code defects. Thirteen of them (3, 4, 5, 10–19) have been seen in full SWMM5+ runs, after building SWMM5+ with gfortran (`engine-run/`).
+**One sentence:** 193 machine-checked theorems about the SWMM5+ time step, its cross-section geometry, storage units and irregular channels, its boundary conditions and its time-step control, from face interpolation through the junction solver, weirs, orifices, outlets, jumps and geometry to the engine's own whole-step mass balance. Most confirm that the numerics do what they claim. Twenty-two findings are code defects. Fifteen of them (3, 4, 5, 10–19, 21, 22) have been seen in full SWMM5+ runs, after building SWMM5+ with gfortran (`engine-run/`).
 
 The running findings document is `docs/SWMM5plus-Lean-Findings.docx`. It is rebuilt from `docs/findings.json` by `docs/build_findings_docx.js` after every stage.
+
+**Stage 8** covers storage units and irregular channels. Functional storage inverts its volume exactly for exponents 0 and 1 when the coefficient is positive, and tabular storage integrates its area table as EPA does. Two new findings, both seen in runs: a constant-area functional storage written with exponent 1 divides 0 by 0 and reports itself full from the first step (21); and irregular channels look the hydraulic radius up in the top-width table, which makes it 2.8 times too large at an eighth of full depth, and set the overfull top width to a depth (22).
 
 **Stage 7** covers the boundary conditions and the time-step control. The CFL controller is sound: with velocities held for the step, it never sets a step whose CFL exceeds `CFL_hi`, and with the defaults the decrease factor never binds and every increase is exactly ×1.2; rounding only shortens the step, by less than 1/5. Six new findings. The worst (15): when an inflow table with a pattern is re-fetched (after 1000 entries by default, about 42 days of an hourly dry-weather pattern), an uninitialised time sends the pattern clock back to the start, the BC table runs backwards, and the run stops with a message blaming excessive head; one line fixes it. Also: head BCs test times in the flow table (16, out of bounds under `-fcheck=bounds`), the inflow-BC dt limiter mixes array shapes (17), the head-BC limiter exits at the first draining outfall (18), the first dry-weather pattern in a file is ignored and weekends double-count (19), and a settings key writes the wrong variable (20).
 
@@ -18,14 +20,14 @@ The running findings document is `docs/SWMM5plus-Lean-Findings.docx`. It is rebu
 
 - Engine source: [CIMM-ORG/SWMM5plus-1](https://github.com/CIMM-ORG/SWMM5plus-1), commit `afd44de` (2024-11-25, public-domain Beta)
 - Prover: Lean 4.24.0, core library only (no Mathlib), the same toolchain as `swmm5-xsect-lean`
-- Trust base: the Lean kernel. No `sorry`, no `native_decide`. `#print axioms` (in `check_axioms.lean`) shows only `propext`, `Classical.choice` and `Quot.sound` for all 184 theorems. Numeric facts are closed by `decide +kernel`.
+- Trust base: the Lean kernel. No `sorry`, no `native_decide`. `#print axioms` (in `check_axioms.lean`) shows only `propext`, `Classical.choice` and `Quot.sound` for all 193 theorems. Numeric facts are closed by `decide +kernel`.
 - Build: `lake build` (about 10 s)
 
 ## Scope: what "a Lean proof of SWMM5+" can mean
 
 SWMM5+ is about 88,000 lines of coarray Fortran. Most of that is not mathematics: input parsing, BIPquick partitioning across processors, packing masks, output and the EPA SWMM C interface. This project takes the kernel that every conduit element runs on every RK stage. Each kernel is a few Fortran lines, transcribed term for term into `Swmm5Plus/Defs.lean` with its file and line number. The theorems then hold for **every** rational input, not for a test set.
 
-Not modelled yet: culverts, storage-unit geometry, the irregular transect builder, air entrapment, coarray synchronisation of shared faces, and floating-point rounding.
+Not modelled yet: culverts, air entrapment, initialisation, the irregular transect builder, air entrapment, coarray synchronisation of shared faces, and floating-point rounding.
 
 ## What is proven
 
@@ -47,6 +49,7 @@ Not modelled yet: culverts, storage-unit geometry, the irregular transect builde
 | `Budget.lean` | 8 | CC elements in the conservative stage and JM elements in `junction_main_volume_advance` are the same finite volume. The zero-volume clamp books exactly what it adds as `VolumeArtificialInflow`. Summed over any network: new volume = old + `dt`·(boundary face flux + lateral + overflow) + artificial inflow, which is the engine's `globalDiff = 0`. `crk(2) = 1` is exactly what lets CC and JM elements share a face flux. |
 | `Geometry.lean` | 26 | Rectangular, trapezoidal, triangular and parabolic channels: depth from volume undoes area from depth for every depth ≥ 0 (the trapezoid's and parabola's roots passed in as `q ≥ 0` with `q² = x` or `q³ = x²`). Top width is the derivative of area: `A(y₂) − A(y₁) = ½(T₁ + T₂)(y₂ − y₁)` exactly for straight sides, and between `T(y₁)Δy` and `T(y₂)Δy` for the parabola. Side terms are true side lengths `y√(1+s²)`. Above full the channel continues as vertical walls with matching volume and perimeter. Rectangular-triangular and modified-basket joins match in area and top width. Findings 12, 13 and 14, and the perimeter branch gaps (observation O6). |
 | `TimeStep.lean` | 22 | `tl_DT_standard`: with CFL proportional to dt, no branch returns a step whose CFL exceeds `CFL_hi`; the conditions under which the decrease factor never binds and the increase factor always does, met by the defaults. `tl_roundoff_DT` rounds down and keeps more than 4/5 of any step above 0.1 s. Findings 15, 16, 18, 19 and the negative-inflow clamp. |
+| `Storage.lean` | 9 | Functional storage: the depth formulas for exponent 0 and exponent 1 (positive coefficient) invert the volume integral exactly; with a zero coefficient the exponent-1 root is 0/0. Tabular storage: the linear depth–volume chord lies above the trapezoid-integral volume by at most `(A₂ − A₁)·Δd/8`. Irregular channels: finding 22. |
 
 ## Findings
 
@@ -397,6 +400,44 @@ if (found) setting%VariableDT%CFL_lo = real_value
 
 None (settings reading). Not run. Read from the code: the reader looks for VariableDT.CFL_hi and VariableDT.CFL_lo, the template writes CFL_hi_max and CFL_lo_max, and with JSON_CheckAllInputYN on the run would stop on the missing keys. A user who sets CFL_inflow_max changes the lower CFL band instead, and cannot change CFL_inflow_max at all. The template's CFL_hi_max and CFL_lo_max have no effect. The shipped values happen to equal the defaults (0.4), so nothing changes until someone edits them. Fix: Store CFL_inflow_max into CFL_inflow_max, and make the key names match.
 
+### 21. Functional storage with a zero coefficient and exponent 1 reports itself full (seen in a full run)
+
+```fortran
+! geometry/storage_geometry.f90 67-80 (storage_functional_depth_from_volume)
+if (aExpon == oneR) then
+    !% --- for aExpon = 1 we have a quadratic relationship
+    aa =  aCoeff/(aExpon + oneR)
+    bb => aConst
+    vv => volume
+    ...
+    depth = (- bb + sqrt(bb**2 + fourR * aa * vv) ) / (twoR * aa)
+...
+!% --- limit depth to the full depth of the element
+depth = min(depth,fulldepth)
+```
+
+Storage.lean. func_quadratic_roundtrip: with a positive coefficient the root is the exact inverse of V = C*d + (a/2)*d^2. func_quadratic_zero_coeff: with aCoeff = 0 the numerator -C + sqrt(C^2) and the denominator 2*(0/2) are both zero. func_zero_coeff_true_depth: the depth should be V/C. FULL RUN of func_storage.inp (storage S1, FUNCTIONAL 0 1 100, i.e. a constant 100 m2 plan area): S1's depth is 3.000 m (its full depth) at every traced step while it holds 0.0099 to 0.18 m3, which is 0.1 to 1.8 mm of water. The same area written FUNCTIONAL 0 0 100 (func_storage_exp0.inp) gives depths of 0.099 to 0.41 mm, as it should. The 0/0 is NaN, and gfortran's min(NaN, fulldepth) returns fulldepth. A storage unit described as constant area with exponent 1 sits at full depth from the first step, so its head drives water out of it and the network around it is wrong. EPA's node.c treats aCoeff <= 0 as constant area. Fix: Treat aCoeff == 0 like aExpon == 0 (depth = volume / aConst) before the quadratic branch.
+
+### 22. Irregular channels take the hydraulic radius from the top-width table, and above full set the top width to a depth (seen in a full run)
+
+```fortran
+! geometry/irregular_channel.f90 151-226 (irregular_perimeter_and_hydradius_from_depth) and 90-146 (irregular_topwidth_from_depth)
+thisTable      => transectTableDepthR(:,:,tt_width)
+...
+!% --- lookup the hydraulic radius
+call xsect_table_lookup_array (hydradius, normInput, thisTable, thisP)
+!% --- convert to physical hydraulic radius
+hydradius(thisP) = hydradius(thisP) * transectR(tidx(thisP),tr_hydRadiusFull)
+...
+! irregular_topwidth_from_depth, AllowChannelOverflowTF = .false. (the default)
+where  (volume(thisP) >= fullvolume(thisP))
+    !% --- volume above max level is rectangular at max breadth
+    topwidth(thisP) = llgeo_openchannel_depth_above_full_pure(thisP)
+endwhere
+```
+
+Storage.lean. irregular_hydradius_uses_width: at zero depth the coded hydraulic radius is (b/Tmax)*R_full > 0 where the hydraulic-radius table gives 0. irregular_example: the engine's values at 0.124 m give a coded radius 2.8 times the table's. irregular_topwidth_overfull_is_depth: the overfull top width is Dfull + excess/(L*Bmax), a depth. FULL RUNS of irregular_inbank.inp and irregular_overfull.inp (transect T1: 4 m bottom, 10 m top, 1 m deep). The coded hydraulic radius is 0.278 m at 0.1 mm depth (table value 0.0001 m), 0.320 m against 0.113 m at 0.12 m depth, 0.465 m against 0.370 m at 0.48 m and 0.652 m against 0.643 m at 0.94 m. Overfull, the top width is 1.0007 to 1.018 m against a 10 m BreadthMax. Initialisation (initial_condition.f90 1610) uses tt_hydradius correctly, so only the time loop is affected. Every irregular channel runs with a hydraulic radius that is too large below full (2.8x at an eighth of full depth, so about twice the Manning conveyance), worst at shallow depth. Above full its top width is about one-tenth of the true value in this case, which overstates the hydraulic depth and wave speed. Fix: Point thisTable at transectTableDepthR(:,:,tt_hydradius) for the hydraulic radius, and use llgeo_openchannel_topwidth_above_full_pure for the overfull top width.
+
 ### Observation O3: the first-two-cell quadratic correction can make a lookup non-monotone
 
 `quad_lookup_dips`: the non-decreasing table `0, 1, 1, 5` gives 0.5 halfway through cell 2, below the 1 at its start. This is the EPA SWMM `lookup` algorithm, so it is inherited. Smooth built-in shapes do not trigger it; an irregular transect with a bench near the bottom can.
@@ -408,6 +449,10 @@ None (settings reading). Not run. Read from the code: the reader looks for Varia
 ### Observation O7: boundary-condition and time-step details that are not findings
 
 Negative inflow values are set to 0 by flowValue = abs(max(flowValue, 0)); the 'ILLEGAL NEGATIVE INFLOW' check after it can never fire (negative_check_dead), and EPA SWMM accepts negative inflows. Pattern values are interpolated linearly between the times the BC table stores, so an hourly dry-weather pattern becomes a ramp where EPA holds each hour's value; daily volumes agree, timing shifts by up to half an hour. tl_roundoff_DT's comments say two and three decimal places where the code keeps one and two (roundDT_one_decimal), and 5.99 s becomes 5 s. tl_DT_standard leaves minCFL unset when Limiter.Dt.UseLimitMaxYN is false (the default is true). The fail-on-minimum check uses newDT <= Minimum, so any step the minimum limiter sets ends the run when FailOnMinYN is on (the default).
+
+### Observation O8: storage details that are not findings
+
+Tabular storage integrates the area table into volume with EPA's trapezoid rule, including the triangle from the origin to the first point, but recovers depth from volume by linear interpolation; within a table interval that chord lies above the true volume by at most (A2 - A1)*dDepth/8 (tabular_chord_gap_le). The functional curve built for other exponents has Junction.FunStorageN = 10 rows by default, so the same chord effect applies there. storage_plan_area_from_volume uses return where cycle is meant for implied and no-storage junctions, but every caller passes a pack of one storage type, so it cannot fire.
 
 ### Checked and fine
 
@@ -462,9 +507,10 @@ Swmm5Plus/ControlRules.lean finding 10, control-rule action set-up
 Swmm5Plus/Roadway.lean      finding 11, roadway weir
 Swmm5Plus/Geometry.lean     cross-section geometry, findings 12, 13, 14
 Swmm5Plus/TimeStep.lean     time-step control and boundary conditions, findings 15, 16, 18, 19
+Swmm5Plus/Storage.lean      storage units and irregular channels, findings 21, 22
 engine-run/                 gfortran build kit, probe build, traces from full runs
 docs/                       running findings .docx, its data (findings.json) and builder
-check_axioms.lean           #print axioms for all 184 theorems
+check_axioms.lean           #print axioms for all 193 theorems
 engine/probe.f90            stage 1 Fortran lines, compiled with gfortran
 engine/probe2.f90           stage 2: limiter and junction fix lines
 engine/probe3.f90           stage 3: weir crest, contracted weir, side orifice, side-flow flap gate, drying fix
@@ -476,4 +522,4 @@ engine/probe*_output.txt    their output (probe4_compiler_output.txt for the war
 
 ## AI use
 
-Claude (Anthropic, Opus 5.5) did this work at Bob Dickinson's request on 2026-12-09 to 2026-12-11, in seven stages, including building SWMM5+ with gfortran and the probe runs. Claude read the SWMM5+ source and chose the kernels. It wrote every Lean definition, theorem and proof, wrote and ran the gfortran probe, and drafted this README. Each proof is checked by the Lean kernel, which is the point of the exercise. The prose and the readings of the Fortran are Claude's and can be wrong in the usual ways. Bob is responsible for what is published.
+Claude (Anthropic, Opus 5.5) did this work at Bob Dickinson's request on 2026-12-09 to 2026-12-12, in eight stages, including building SWMM5+ with gfortran and the probe runs. Claude read the SWMM5+ source and chose the kernels. It wrote every Lean definition, theorem and proof, wrote and ran the gfortran probe, and drafted this README. Each proof is checked by the Lean kernel, which is the point of the exercise. The prose and the readings of the Fortran are Claude's and can be wrong in the usual ways. Bob is responsible for what is published.

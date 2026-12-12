@@ -12,7 +12,7 @@ The scripts read two environment variables: `SRC`, the SWMM5+ checkout (default 
 4. `tools/order.py` puts the sources in module-dependency order, and `tools/build.sh` compiles them with `-fcoarray=single -ffree-line-length-none -fallow-argument-mismatch -cpp`. Link with `-lhdf5hl_fortran -lhdf5_hl -lhdf5_fortran -lhdf5 -ldl`.
 5. Run: put `libswmm5.so` in `build/` under the run folder, then `SWMM5p -i model.inp`.
 
-**Probe build:** `PROBE=1 DST=.../srcprobe python3 tools/patch.py` also applies `tools/patch_probe.py`. That adds read-only trace calls (`port/probe_trace.f90`) at the lines behind findings 3, 4, 5, 11, 12, 14, 15, 18 and 19, and one labelled fix for finding 10. That fix is needed so a model with a control rule can start. It writes `probe_trace.txt` in the run folder.
+**Probe build:** `PROBE=1 DST=.../srcprobe python3 tools/patch.py` also applies `tools/patch_probe.py`. That adds read-only trace calls (`port/probe_trace.f90`) at the lines behind findings 3, 4, 5, 11, 12, 14, 15, 18, 19, 21 and 22, and one labelled fix for finding 10. That fix is needed so a model with a control rule can start. It writes `probe_trace.txt` in the run folder.
 
 **Known limitation:** under gfortran every run aborts in the HDF5 static-dataset writer during finalisation (`output.f90` 4760), after the last time step. Not investigated. The traces do not depend on it.
 
@@ -32,5 +32,7 @@ The scripts read two environment variables: `SRC`, the SWMM5+ checkout (default 
 | `finding17_bcinflow_shape.txt` | `two_tide_outfalls.inp`, `timeloop.f90` with `-fcheck=bounds` | Finding 17: array bound mismatch `elemr` (42/1) |
 | `finding18_head_limiter_exit_trace.txt` | `two_tide_outfalls.inp` | Finding 18: outfall 2 flows back in but the limiter never reaches it |
 | `finding19_dwf_pattern_trace.txt` | `dwf_pattern.inp`, `dwf_pattern_second.inp` | Finding 19: the hourly pattern is ignored when it is the first pattern in the file |
+| `finding21_functional_storage_trace.txt` | `func_storage.inp`, `func_storage_exp0.inp` | Finding 21: a 100 m² constant-area storage written with exponent 1 reports 3.000 m (full) while holding 0.1–1.8 mm |
+| `finding22_irregular_trace.txt` | `irregular_inbank.inp`, `irregular_overfull.inp` | Finding 22: coded hydraulic radius against the hydraulic-radius table, and the overfull top width |
 
 The test models' `[FILES] SAVE Outflows` line points at a Windows `D:\` path that overflows a buffer in the 5.1.13 reader, so it was deleted from the run copies. It has no hydraulic effect.

@@ -1,0 +1,69 @@
+[TITLE]
+Irregular channel check: transect T1, 1 m deep, 4 m bottom, 10 m top, two 100 m reaches, 20 m3/s to overtop it
+
+[OPTIONS]
+FLOW_UNITS           CMS
+INFILTRATION         HORTON
+FLOW_ROUTING         DYNWAVE
+START_DATE           01/01/2024
+START_TIME           00:00:00
+REPORT_START_DATE    01/01/2024
+REPORT_START_TIME    00:00:00
+END_DATE             01/01/2024
+END_TIME             01:00:00
+SWEEP_START          01/01
+SWEEP_END            12/31
+DRY_DAYS             0
+REPORT_STEP          00:05:00
+WET_STEP             00:05:00
+DRY_STEP             00:05:00
+ROUTING_STEP         5
+INERTIAL_DAMPING     NONE
+NORMAL_FLOW_LIMITED  BOTH
+FORCE_MAIN_EQUATION  H-W
+VARIABLE_STEP        0.75
+LENGTHENING_STEP     0
+MIN_SURFAREA         1.167
+MAX_TRIALS           8
+HEAD_TOLERANCE       0.0015
+SYS_FLOW_TOL         5
+LAT_FLOW_TOL         5
+MINIMUM_STEP         0.5
+THREADS              1
+
+[JUNCTIONS]
+J1  10.0  3.0  0  0  0
+J2   9.9  3.0  0  0  0
+
+[OUTFALLS]
+O1   9.8  FREE  NO
+
+[CONDUITS]
+C1  J1  J2  100  0.013  0  0  0  0
+C2  J2  O1  100  0.013  0  0  0  0
+
+[XSECTIONS]
+C1  IRREGULAR  T1  0  0  0  1
+C2  IRREGULAR  T1  0  0  0  1
+
+[TRANSECTS]
+NC 0.03 0.03 0.03
+X1 T1 4 0.0 10.0 0 0 0 0 0
+GR 1.0 0  0.0 3  0.0 7  1.0 10
+
+[TIMESERIES]
+Q1  0:00  0.5
+Q1  0:20  20
+Q1  1:00  20
+
+[INFLOWS]
+J1  FLOW  Q1  FLOW  1.0  1.0
+
+[REPORT]
+NODES ALL
+LINKS ALL
+
+[COORDINATES]
+J1  0    0
+J2  100  0
+O1  200  0

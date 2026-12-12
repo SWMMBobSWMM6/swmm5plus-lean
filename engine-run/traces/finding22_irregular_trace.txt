@@ -1,0 +1,29 @@
+# Finding 22: irregular transect T1 (4 m bottom, 10 m top, 1 m deep). Probe build.
+## irregular_overfull.inp, element 1
+F19 irregular elem 1 depth 9.9000E-05 fulldepth 1.0000E+00 hydradius_code 2.7819E-01 hydradius_from_R_table 9.8500E-05 T/Tmax 4.1197E-01
+F19 irregular elem 1 depth 6.2937E-03 fulldepth 1.0000E+00 hydradius_code 2.7734E-01 hydradius_from_R_table 6.2324E-03 T/Tmax 4.1071E-01
+F19 irregular elem 1 depth 1.2440E-02 fulldepth 1.0000E+00 hydradius_code 2.7726E-01 hydradius_from_R_table 1.2261E-02 T/Tmax 4.1059E-01
+F19 irregular elem 1 depth 1.8545E-02 fulldepth 1.0000E+00 hydradius_code 2.7794E-01 hydradius_from_R_table 1.8193E-02 T/Tmax 4.1160E-01
+F19 irregular elem 1 depth 2.4374E-02 fulldepth 1.0000E+00 hydradius_code 2.7998E-01 hydradius_from_R_table 2.3800E-02 T/Tmax 4.1462E-01
+F19 irregular elem 1 depth 3.5699E-02 fulldepth 1.0000E+00 hydradius_code 2.8457E-01 hydradius_from_R_table 3.4555E-02 T/Tmax 4.2142E-01
+F19 irregular elem 1 depth 4.6305E-02 fulldepth 1.0000E+00 hydradius_code 2.8887E-01 hydradius_from_R_table 4.4408E-02 T/Tmax 4.2778E-01
+F19 irregular elem 1 depth 6.0915E-02 fulldepth 1.0000E+00 hydradius_code 2.9479E-01 hydradius_from_R_table 5.7858E-02 T/Tmax 4.3655E-01
+F19 irregular elem 1 depth 7.7509E-02 fulldepth 1.0000E+00 hydradius_code 3.0151E-01 hydradius_from_R_table 7.2741E-02 T/Tmax 4.4651E-01
+F19 irregular elem 1 depth 9.9195E-02 fulldepth 1.0000E+00 hydradius_code 3.1030E-01 hydradius_from_R_table 9.1746E-02 T/Tmax 4.5952E-01
+F19 irregular elem 1 depth 1.2401E-01 fulldepth 1.0000E+00 hydradius_code 3.2035E-01 hydradius_from_R_table 1.1284E-01 T/Tmax 4.7441E-01
+F19 irregular elem 1 depth 1.5583E-01 fulldepth 1.0000E+00 hydradius_code 3.3324E-01 hydradius_from_R_table 1.3904E-01 T/Tmax 4.9350E-01
+F19 irregular elem 1 depth 1.9521E-01 fulldepth 1.0000E+00 hydradius_code 3.4920E-01 hydradius_from_R_table 1.7029E-01 T/Tmax 5.1713E-01
+F19 irregular elem 1 depth 2.4450E-01 fulldepth 1.0000E+00 hydradius_code 3.6917E-01 hydradius_from_R_table 2.0781E-01 T/Tmax 5.4670E-01
+F19 irregular elem 1 depth 3.0675E-01 fulldepth 1.0000E+00 hydradius_code 3.9439E-01 hydradius_from_R_table 2.5304E-01 T/Tmax 5.8405E-01
+F19 irregular elem 1 depth 3.8439E-01 fulldepth 1.0000E+00 hydradius_code 4.2585E-01 hydradius_from_R_table 3.0676E-01 T/Tmax 6.3064E-01
+F19 irregular elem 1 depth 4.8133E-01 fulldepth 1.0000E+00 hydradius_code 4.6512E-01 hydradius_from_R_table 3.7049E-01 T/Tmax 6.8880E-01
+F19 irregular elem 1 depth 6.0200E-01 fulldepth 1.0000E+00 hydradius_code 5.1401E-01 hydradius_from_R_table 4.4587E-01 T/Tmax 7.6120E-01
+F19 irregular elem 1 depth 7.5355E-01 fulldepth 1.0000E+00 hydradius_code 5.7542E-01 hydradius_from_R_table 5.3602E-01 T/Tmax 8.5213E-01
+F19 irregular elem 1 depth 9.4253E-01 fulldepth 1.0000E+00 hydradius_code 6.5198E-01 hydradius_from_R_table 6.4344E-01 T/Tmax 9.6552E-01
+F19 irregular elem 1 depth 1.1785E+00 fulldepth 1.0000E+00 hydradius_code 6.7527E-01 hydradius_from_R_table 6.7527E-01 T/Tmax 1.0000E+00
+F19 irregular elem 1 depth 1.4732E+00 fulldepth 1.0000E+00 hydradius_code 6.7527E-01 hydradius_from_R_table 6.7527E-01 T/Tmax 1.0000E+00
+## irregular_overfull.inp, overfull elements
+F20 irregular overfull elem 1 depth 1.0007E+00 fulldepth 1.0000E+00 topwidth_code 1.0007E+00 BreadthMax 1.0000E+01
+F20 irregular overfull elem 1 depth 1.0017E+00 fulldepth 1.0000E+00 topwidth_code 1.0017E+00 BreadthMax 1.0000E+01
+F20 irregular overfull elem 1 depth 1.0024E+00 fulldepth 1.0000E+00 topwidth_code 1.0024E+00 BreadthMax 1.0000E+01
+F20 irregular overfull elem 2 depth 1.0179E+00 fulldepth 1.0000E+00 topwidth_code 1.0179E+00 BreadthMax 1.0000E+01
